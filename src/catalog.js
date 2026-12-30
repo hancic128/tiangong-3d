@@ -184,8 +184,9 @@ export const CATALOG = [
     title: '海盐',
     chapter: '作咸第五 · 海水盐',
     category: 'salt',
-    status: 'planned',
-    desc: '海盐：布灰、淋卤、煎晒。日晒与风会加快蒸发，但卤太淡就得多烧柴。',
+    status: 'ready',
+    preview: 'assets/previews/haiyan.jpg',
+    desc: '布灰种盐 → 淋卤 → 晒/煎 → 结晶 → 盐。卤水越淡，单位盐耗柴越高；日晒省柴却受日照、风与晒场面积限制；链的产量由最慢一环决定。',
   },
   {
     id: 'zhisi',
