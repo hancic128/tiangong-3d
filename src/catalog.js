@@ -192,8 +192,9 @@ export const CATALOG = [
     title: '治丝',
     chapter: '乃服第二 · 治丝',
     category: 'textile',
-    status: 'planned',
-    desc: '蚕茧煮练、索绪、缫丝、牵经：一茧出多少丝，车转多快，断头率如何。',
+    status: 'ready',
+    preview: 'assets/previews/zhisi.jpg',
+    desc: '蚕茧煮练、索绪、缫丝、牵经：投茧数决定丝粗细与日产量；转速-断头率呈 U 形；汤温有窗口。',
   },
   {
     id: 'gaoye',
@@ -208,8 +209,9 @@ export const CATALOG = [
     title: '锤锻',
     chapter: '锤锻第十',
     category: 'metal',
-    status: 'planned',
-    desc: '铁锤、砧、炉火：锤击能量、温度与锻打次数；退火与淬火。',
+    status: 'ready',
+    preview: 'assets/previews/chuiduan.jpg',
+    desc: '炉温窗口、锤击能量 ½mv²、锤次边际递减；淬火与退火是硬—韧取舍。',
   },
 
   {

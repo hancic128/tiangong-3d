@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "《天工开物》3D 交互教具系列",
   "scripts": {
-    "test": "node test/sim.test.mjs && node test/tongche.test.mjs && node test/shuipai.test.mjs && node test/longgushuiche.test.mjs && node test/zaozhu.test.mjs && node test/huaji.test.mjs && node test/fengche.test.mjs && node test/yao.test.mjs && node test/jingyan.test.mjs && node test/zhouche.test.mjs && node test/zaotang.test.mjs && node test/guanxiang.test.mjs && node test/yuelv.test.mjs && node test/mo.test.mjs && node test/qunie.test.mjs && node test/fanshi.test.mjs && node test/yezhu.test.mjs",
+    "test": "node test/sim.test.mjs && node test/tongche.test.mjs && node test/shuipai.test.mjs && node test/longgushuiche.test.mjs && node test/zaozhu.test.mjs && node test/huaji.test.mjs && node test/fengche.test.mjs && node test/yao.test.mjs && node test/jingyan.test.mjs && node test/zhouche.test.mjs && node test/zaotang.test.mjs && node test/guanxiang.test.mjs && node test/yuelv.test.mjs && node test/mo.test.mjs && node test/qunie.test.mjs && node test/fanshi.test.mjs && node test/yezhu.test.mjs && node test/zhisi.test.mjs && node test/chuiduan.test.mjs",
     "serve": "node tools/serve.mjs",
     "deploy:static": "bash scripts/deploy-static.sh"
   },
