@@ -348,8 +348,9 @@ export const CATALOG = [
     title: '桔槔',
     chapter: '乃粒第一 · 水利',
     category: 'water',
-    status: 'planned',
-    desc: '一端石头、一端水桶的杠杆：省力不省功，取水连打。',
+    status: 'ready',
+    preview: 'assets/previews/jiegao.jpg',
+    desc: '一端石、一端桶的杠杆：配重帮人出力；省力不省功；配重过重反而放桶费力；日灌田约 3.9 亩，量级上支持原文「功劳又甚细已」。',
   },
 
   {
