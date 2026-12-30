@@ -276,4 +276,37 @@ export const CATALOG = [
     status: 'planned',
     desc: '轮、轴、辐、辕：车子的载重与牵引，滚动摩擦与轮径。',
   },
+
+  {
+    id: 'cansang',
+    title: '蚕桑',
+    chapter: '乃服第二 · 蚕种/养蚕',
+    category: 'textile',
+    status: 'planned',
+    desc: '蚕种、浴蚕、饲养、结茧：温度、湿度、桑叶与「七眠」的节律。',
+  },
+  {
+    id: 'huoyao',
+    title: '火药',
+    chapter: '佳兵第十五 · 火药料',
+    category: 'arms',
+    status: 'planned',
+    desc: '硝、硫、炭三味配比：75:10:15 是今人黑火药配方，明代的「火药料」是另一套配比。',
+  },
+  {
+    id: 'zhu',
+    title: '朱（朱砂）',
+    chapter: '丹青第十六 · 朱',
+    category: 'paper',
+    status: 'planned',
+    desc: '朱砂（硫化汞）研细、水飞、去杂——红色颜料的提纯。',
+  },
+  {
+    id: 'yixi',
+    title: '饴饧（麦芽糖）',
+    chapter: '甘嗜第六 · 饴饧',
+    category: 'salt',
+    status: 'planned',
+    desc: '麦芽、糯米、糖化、熬糖：麦芽糖的酶解与浓缩。',
+  },
 ];
