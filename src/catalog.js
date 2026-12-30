@@ -304,8 +304,9 @@ export const CATALOG = [
     title: '朱（朱砂）',
     chapter: '丹青第十六 · 朱',
     category: 'paper',
-    status: 'planned',
-    desc: '朱砂（硫化汞）研细、水飞、去杂——红色颜料的提纯。',
+    status: 'ready',
+    preview: 'assets/previews/zhu.jpg',
+    desc: '朱砂次砂 → 铁碾槽 → 水飞 → 沉 → 朱：Stokes 分级、水飞次数边际递减、研磨—纯度非单调，以及银朱（水银+石亭脂）支线。',
   },
   {
     id: 'yixi',
