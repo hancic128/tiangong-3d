@@ -51,8 +51,9 @@ export const CATALOG = [
     title: '龙骨水车',
     chapter: '乃粒第一 · 水利',
     category: 'water',
-    status: 'planned',
-    desc: '链式提水：木板循槽而上，一槽一链，胜在低水头。与筒车对照着看。',
+    status: 'ready',
+    preview: 'assets/previews/longgushuiche.jpg',
+    desc: '链式提水：木板循槽而上，一槽一链，胜在低水头。与水排、筒车对照着看，还能验证「牛则倍之」。',
   },
   {
     id: 'fengche',
