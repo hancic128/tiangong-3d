@@ -2,7 +2,10 @@
 
 > 把《天工开物》里的工艺，做成能剖切、能调参、能对答案的交互教具。
 > 每件器物 = 一个模块；外壳、证据等级体系、测试流水线共用。
-> **线上：<https://tg.hancic.site/>** ｜ 当前器物：**水碓**（《天工开物·粹精第四·攻稻》）
+> **线上：<https://tg.hancic.site/>** ｜ 目录页（分类 + 预览）：<https://tg.hancic.site/>
+
+**页面结构**：`index.html` = 目录页（分类筛选 + 预览卡片）→ 点「水碓」进入 `viewer.html?a=shuidui`（3D 器物页）。
+新增器物时在 `src/catalog.js` 加一条目录项，在 `src/artifacts/index.js` 登记模块。
 
 [![线上截图](docs/live.png)](https://tg.hancic.site/)
 
@@ -131,16 +134,24 @@ node test/render.test.mjs # 无头 Chromium 渲染冒烟测试 + 自动截图
 
 ```
 tiangong-3d/
-├── index.html                 页面骨架
-├── styles.css                 界面样式
+├── index.html                 目录页（分类 + 预览）
+├── viewer.html                3D 器物页（原 index.html）
+├── catalog.css                目录页样式
+├── styles.css                 器物页样式
 ├── vendor/                    three.js r188（three.module.js / three.core.js / OrbitControls.js）
 ├── src/
+│   ├── catalog.js             目录数据（分类 / 预览 / 规划项）
+│   ├── catalog-page.js        目录页渲染
 │   ├── data.js                ★ 数据层：原文、部件、证据等级、参数、思考题、史料
 │   ├── sim.js                 仿真引擎（纯逻辑，可 Node 直跑）
 │   ├── build.js               三维场景构建
 │   ├── ui.js                  界面层
 │   └── main.js                入口
-├── assets/shuidui-tiangong.png 涂本水碓图（书格 CC BY 4.0）
+├── assets/
+│   ├── logo.svg / logo-lockup.svg  ★ 标志
+│   ├── favicon.ico / favicon-*.png 站点图标
+│   ├── previews/shuidui.jpg   目录预览图
+│   └── shuidui-tiangong.png   涂本水碓图（书格 CC BY 4.0）
 ├── docs/
 │   ├── hero.png               主视觉
 │   ├── 水碓-学案.md             课堂学案（含预测题与答案）
@@ -175,6 +186,8 @@ tiangong-3d/
 ---
 
 ## 五、交互
+
+访问 `/?` 进目录页，访问 `/viewer.html?a=shuidui` 进 3D 器物页；旧链接 `/?a=shuidui` 会自动跳转。
 
 | 操作 | 说明 |
 |---|---|

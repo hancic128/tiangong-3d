@@ -37,6 +37,7 @@ html, body {
 }
 #topbar > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 12px; }
+.brand .logo { width: 40px; height: 40px; display: block; }
 .seal {
   display: grid; place-items: center;
   width: 40px; height: 40px; flex: none;
@@ -60,6 +61,7 @@ html, body {
   transition: all .16s ease;
   backdrop-filter: blur(6px);
 }
+a.chip { text-decoration: none; display: inline-block; }
 .chip:hover { color: var(--paper); border-color: var(--gold-dim); background: rgba(58,50,38,.85); }
 .chip[aria-pressed="true"] { color: #1b1814; background: var(--gold); border-color: var(--gold); }
 .chip.solid { background: var(--gold); color: #1b1814; border-color: var(--gold); font-weight: 600; }

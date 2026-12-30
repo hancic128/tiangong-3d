@@ -11,7 +11,7 @@ DEST="${1:-../hancic-nginx/static/tg}"
 
 rm -rf "$DEST"
 mkdir -p "$DEST"
-cp index.html styles.css "$DEST/"
+cp index.html viewer.html styles.css catalog.css favicon.ico "$DEST/"
 cp -r src vendor assets "$DEST/"
 
 echo "synced -> $DEST"

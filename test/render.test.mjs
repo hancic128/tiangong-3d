@@ -40,7 +40,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
 
 console.log('\n【A】载入');
-await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 30000 });
+await page.goto(`http://127.0.0.1:${PORT}/viewer.html`, { waitUntil: 'load', timeout: 30000 });
 await page.waitForFunction(() => window.__tg !== undefined, { timeout: 25000 });
 ok(true, '页面载入并完成初始化');
 
@@ -49,6 +49,31 @@ await page.waitForTimeout(2500);
 console.log('\n【B】运行时无错误');
 const fatal = errors.filter((e) => !/favicon|404/i.test(e));
 ok(fatal.length === 0, '无控制台错误', fatal.slice(0, 4).join(' | '));
+
+console.log('\n【B2】目录页');
+{
+  const p2 = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errs2 = [];
+  p2.on('console', (m) => { if (m.type() === 'error') errs2.push(m.text()); });
+  p2.on('pageerror', (e) => errs2.push(e.message));
+  await p2.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 30000 });
+  await p2.waitForTimeout(800);
+  const n = await p2.evaluate(() => document.querySelectorAll('#grid .card').length);
+  ok(n >= 12, '目录页渲染卡片', String(n));
+  const ready = await p2.evaluate(() => document.querySelectorAll('#grid .card.ready').length);
+  ok(ready === 1, '已上线卡片 1 个', String(ready));
+  const btns = await p2.evaluate(() => document.querySelectorAll('#filters .fbtn').length);
+  ok(btns >= 2, '分类筛选按钮', String(btns));
+  const img = await p2.evaluate(() => {
+    const im = document.querySelector('#grid .card.ready img');
+    return im ? im.getAttribute('src') : null;
+  });
+  ok(!!img, '预览图已配置', String(img));
+  const clean = errs2.filter((e) => !/favicon|404/i.test(e));
+  ok(clean.length === 0, '目录页无错误', clean.slice(0, 3).join(' | '));
+  await p2.screenshot({ path: path.join(SHOTS, 'catalog.png') });
+  await p2.close();
+}
 
 console.log('\n【C】场景有内容');
 const counts = await page.evaluate(() => {

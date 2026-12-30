@@ -2,101 +2,45 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>水碓 · 《天工开物·粹精第四》交互教具</title>
-<meta name="description" content="《天工开物》水碓的 3D 交互教具：可剖切、可调参，附原文引证与证据等级标注。" />
-<link rel="stylesheet" href="styles.css" />
-<script type="importmap">
-{
-  "imports": {
-    "three": "./vendor/three.module.js",
-    "three/addons/": "./vendor/"
-  }
-}
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>天工开物 · 3D 工坊</title>
+<meta name="description" content="《天工开物》3D 交互教具系列：把 1637 年的工艺百科做成可剖切、可调参、可对答案的网页教具。" />
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="assets/favicon-180.png" />
+<meta property="og:title" content="天工开物 · 3D 工坊" />
+<meta property="og:description" content="把 1637 年的《天工开物》做成可剖切、可调参、可对答案的 3D 交互教具。" />
+<meta property="og:image" content="https://tg.hancic.site/assets/previews/shuidui.jpg" />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="catalog.css" />
 </head>
 <body>
 
-<canvas id="view"></canvas>
-<div id="labels" aria-hidden="true"></div>
-
-<header id="topbar">
+<header class="top">
   <div class="brand">
-    <span class="seal">天工</span>
+    <img class="logo" src="assets/logo.svg" width="44" height="44" alt="天工开物 3D 工坊标志" />
     <div class="titles">
-      <h1>水碓</h1>
-      <p>《天工开物·粹精第四·攻稻》交互教具 · 明崇祯十年涂本 · 宋应星</p>
+      <h1>天工开物 · 3D 工坊</h1>
+      <p>明崇祯十年（1637）涂本 · 宋应星 · 古工艺交互教具系列</p>
     </div>
   </div>
-  <div class="topActions">
-    <button class="chip" data-view="overview">全景</button>
-    <button class="chip" data-view="wheel">水轮</button>
-    <button class="chip" data-view="cam">拨板</button>
-    <button class="chip" data-view="pestle">碓与臼</button>
-    <button class="chip" data-view="section">剖视</button>
-    <button class="chip" id="btnLabels" aria-pressed="true">标记</button>
-    <button class="chip" id="btnRoof" aria-pressed="true">屋顶</button>
-    <button class="chip" id="btnPanelLeft" aria-pressed="true">参数</button>
-    <button class="chip" id="btnPanelRight" aria-pressed="true">文献</button>
+  <div class="stats">
+    <span class="stat"><b id="nReady">0</b> 已上线</span>
+    <span class="stat"><b id="nPlanned">0</b> 规划中</span>
+    <a class="src" href="https://github.com/hancic128/tiangong-3d" target="_blank" rel="noopener">源码</a>
   </div>
 </header>
 
-<!-- 左：参数与读数 -->
-<aside id="left" class="panel">
-  <section>
-    <h2>操作参数</h2>
-    <div id="params"></div>
-  </section>
+<main>
+  <div class="filters" id="filters" role="group" aria-label="分类"></div>
+  <div class="grid" id="grid"></div>
+</main>
 
-  <section>
-    <h2>实时读数<span class="tag" id="readoutTag">复原模型</span></h2>
-    <div id="readouts" class="readouts"></div>
-    <div id="status" class="status"></div>
-  </section>
-
-  <section>
-    <h2>传送链</h2>
-    <div class="chain" id="chain"></div>
-    <p class="note" id="chainNote"></p>
-  </section>
-</aside>
-
-<!-- 右：文献 -->
-<aside id="right" class="panel">
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="part">部件</button>
-    <button class="tab" data-tab="text">原文</button>
-    <button class="tab" data-tab="plate">插图</button>
-    <button class="tab" data-tab="hist">史料</button>
-    <button class="tab" data-tab="quiz">思考</button>
-  </nav>
-
-  <div class="tabBody" id="tabPart"></div>
-  <div class="tabBody hidden" id="tabText"></div>
-  <div class="tabBody hidden" id="tabPlate"></div>
-  <div class="tabBody hidden" id="tabHist"></div>
-  <div class="tabBody hidden" id="tabQuiz"></div>
-</aside>
-
-<footer id="bottom">
-  <div class="grp">
-    <button class="chip solid" id="btnPlay">暂停</button>
-    <select id="speed" title="播放速度">
-      <option value="1">1×</option>
-      <option value="0.5">0.5×</option>
-      <option value="0.25" selected>0.25×</option>
-      <option value="0.1">0.1×</option>
-    </select>
-  </div>
-  <div class="grp">
-    <label class="clip"><input type="checkbox" id="clipOn" /> 剖切</label>
-    <input type="range" id="clipPos" min="-2.6" max="0.9" step="0.01" value="0.02" title="剖切位置" />
-  </div>
-  <div class="grp hint">拖拽旋转 · 滚轮缩放 · 点击机器上的金色标记看部件</div>
+<footer>
+  <p>底本：《天工开物》明崇祯十年（1637）涂绍煃刊本。插图数字化自书格（CC BY 4.0），已在各器物页署名。</p>
+  <p class="dim">每件器物都标注 A–E 证据等级：文原载 / 实物 / 研究 / 方志 / 复原。凡复原值不得引作史料。</p>
 </footer>
 
-<div id="loading"><div class="spin"></div><span>正在构建水碓…</span></div>
-
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/catalog-page.js"></script>
 </body>
 </html>
