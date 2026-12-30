@@ -94,8 +94,9 @@ export const CATALOG = [
     title: '窑（陶埏）',
     chapter: '陶埏第七',
     category: 'ceramic',
-    status: 'planned',
-    desc: '同一个窑，两样瓷：温度、气氛与釉的关系。窑变不是玄学，是化学。',
+    status: 'ready',
+    preview: 'assets/previews/yao.jpg',
+    desc: '温度窗口 + 气氛（还原/氧化）：1280°C 附近成品率最高，过低生烧、过高过火。窑变不是玄学。',
   },
   {
     id: 'huaji',
