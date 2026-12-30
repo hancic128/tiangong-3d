@@ -144,8 +144,9 @@ export const CATALOG = [
     title: '冶铸',
     chapter: '冶铸第八',
     category: 'metal',
-    status: 'planned',
-    desc: '铜锡配比、熔炉、泥范、浇铸、冷却——铸一件钟鼎的工艺链。',
+    status: 'ready',
+    preview: 'assets/previews/yezhu.jpg',
+    desc: '铜锡配比 → 熔炉 → 泥范 → 浇铸 → 冷却 → 校音；燃料与风量的温度窗口、连浇冷隔与冷却非单调都能当场算出来。',
   },
   {
     id: 'fanshi',

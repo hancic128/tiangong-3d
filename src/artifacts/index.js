@@ -16,10 +16,11 @@ import yuelv from './yuelv/index.js';
 import mo from './mo/index.js';
 import qunie from './qunie/index.js';
 import fanshi from './fanshi/index.js';
+import yezhu from './yezhu/index.js';
 import guanxiang from './guanxiang/index.js';
 import zaotang from './zaotang/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {
