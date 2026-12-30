@@ -169,7 +169,8 @@ export const CATALOG = [
     title: '曲糵',
     chapter: '曲糵第十七',
     category: 'wine',
-    status: 'planned',
-    desc: '制曲：蒸料、踏曲、发酵、吹变凉风。温度太高烧曲、太低不发。',
+    status: 'ready',
+    preview: 'assets/previews/qunie.jpg',
+    desc: '酒母、神曲、丹曲：温度太低不发、太高烧曲；上架太短曲未熟、太长老化；吹变/凉风决定品质与产能。',
   },
 ];

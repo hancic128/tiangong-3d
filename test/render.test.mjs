@@ -61,7 +61,7 @@ console.log('\n【B2】目录页');
   const n = await p2.evaluate(() => document.querySelectorAll('#grid .card').length);
   ok(n >= 12, '目录页渲染卡片', String(n));
   const ready = await p2.evaluate(() => [...document.querySelectorAll('#grid .card.ready')].map((c) => c.getAttribute('href')));
-  for (const id of ['shuidui', 'tongche', 'shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche', 'zaotang', 'guanxiang', 'yuelv', 'mo']) {
+  for (const id of ['shuidui', 'tongche', 'shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche', 'zaotang', 'guanxiang', 'yuelv', 'mo', 'qunie']) {
     ok(ready.some((h) => h.includes(id)), `目录已上线：${id}`);
   }
   const btns = await p2.evaluate(() => document.querySelectorAll('#filters .fbtn').length);
@@ -221,7 +221,7 @@ console.log('\n【L】筒车器物页');
 }
 
 console.log('\n【M】其余器物');
-for (const id of ['shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche', 'zaotang', 'guanxiang', 'yuelv', 'mo']) {
+for (const id of ['shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche', 'zaotang', 'guanxiang', 'yuelv', 'mo', 'qunie']) {
   const p4 = await browser.newPage({ viewport: { width: 1200, height: 720 } });
   const errs4 = [];
   p4.on('console', (m) => { if (m.type() === 'error') errs4.push(m.text()); });
