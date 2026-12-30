@@ -265,8 +265,9 @@ export const CATALOG = [
     title: '砖瓦',
     chapter: '陶埏第七',
     category: 'ceramic',
-    status: 'planned',
-    desc: '和泥、制坯、入窑、烧成：瓦薄砖厚，火候与干燥决定成品率。',
+    status: 'ready',
+    preview: 'assets/previews/zhuanwa.jpg',
+    desc: '和泥→制坯→干燥→入窑→烧成：含水率与窑温两个窗口；瓦薄更怕温度不匀；装窑量决定一窑周期。',
   },
   {
     id: 'che',

@@ -24,10 +24,11 @@ import gaoye from './gaoye/index.js';
 import zhangshi from './zhangshi/index.js';
 import zhuyu from './zhuyu/index.js';
 import jiabing from './jiabing/index.js';
+import zhuanwa from './zhuanwa/index.js';
 import guanxiang from './guanxiang/index.js';
 import zaotang from './zaotang/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing, zhuanwa];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {
