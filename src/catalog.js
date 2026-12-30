@@ -249,8 +249,9 @@ export const CATALOG = [
     title: '砻（脱壳）',
     chapter: '粹精第四 · 攻稻',
     category: 'grain',
-    status: 'planned',
-    desc: '木砻、土砻：上下两扇齿磨，把谷壳碾掉。转速太快碎米、太慢脱不净。',
+    status: 'ready',
+    preview: 'assets/previews/long.jpg',
+    desc: '上下两扇齿磨，只脱壳不去膜。转速与齿隙都有最优——太快碎米、太慢脱不净；木砻土砻容量/寿命/碎米各有权衡。',
   },
   {
     id: 'liantie',
