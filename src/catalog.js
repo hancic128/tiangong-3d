@@ -258,8 +258,9 @@ export const CATALOG = [
     title: '炼铁（生熟铁炉）',
     chapter: '五金第十四 · 铁',
     category: 'metal',
-    status: 'planned',
-    desc: '生铁炉与熟铁炉：风、火、矿、炭——从铁矿到生铁，再到炒成熟铁。',
+    status: 'ready',
+    preview: 'assets/previews/liantie.jpg',
+    desc: '铁矿 + 木炭 → 生铁炉 → 生铁 → 方塘炒铁 → 熟铁；炉温窗口、矿炭比与炒炼时间窗口都能当场算出来。',
   },
   {
     id: 'zhuanwa',
