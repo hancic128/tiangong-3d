@@ -84,6 +84,16 @@ const ART = findArtifact(params.get('a') || DEFAULT_ARTIFACT);
 const { data: DATA } = ART;
 
 document.title = `${DATA.META.title} · ${DATA.META.book}`;
+// 按器物更新 meta（viewer.html 里的静态文案只是兜底）
+{
+  const desc = DATA.META.description || DATA.META.subtitle || '';
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', desc);
+  const ogT = document.querySelector('meta[property="og:title"]');
+  if (ogT) ogT.setAttribute('content', `${DATA.META.title} · ${DATA.META.book}`);
+  const ogD = document.querySelector('meta[property="og:description"]');
+  if (ogD) ogD.setAttribute('content', desc);
+}
 const h1 = document.querySelector('.titles h1');
 const sub = document.querySelector('.titles p');
 if (h1) h1.textContent = DATA.META.title;

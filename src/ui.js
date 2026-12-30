@@ -182,11 +182,10 @@ export function initUI({ sim, hooks, data }) {
     }).join('') + '</tbody>';
     tabHist.appendChild(el('div', 'blk', '<div class="lab">实绩对照</div>'));
     tabHist.appendChild(t);
-    tabHist.appendChild(el('div', 'blk tech', `<div class="lab">怎么读这组数</div>
-      <p>《天工开物》说水碓「省人力十倍」，而地方志所记的日产量却只有二三十公斤。
-      两组数字并不矛盾：宋应星比较的是<b>人力</b>与<b>水力</b>的替代关系，
-      地方志记的则是从砻谷到筛糠的整条人工作业链。真正的瓶颈往往不在舂击那一下，而在
-      砻—扇—筛—回砻之间人的往返。</p>`));
+    if (data.HISTORICAL_NOTE) {
+      tabHist.appendChild(el('div', 'blk tech',
+        `<div class="lab">怎么读这组数</div><p>${data.HISTORICAL_NOTE}</p>`));
+    }
     const list = el('ul', 'srclist');
     list.innerHTML = SOURCES.map((s) => `<li><b>${s.cite}</b><br>${s.note}${
       s.url ? ` <a href="${s.url}" target="_blank" rel="noopener">来源</a>` : ''}</li>`).join('');

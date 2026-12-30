@@ -40,10 +40,11 @@ export const CATALOG = [
   {
     id: 'shuipai',
     title: '水排',
-    chapter: '五金第十四',
+    chapter: '五金第十四 · 铁',
     category: 'metal',
-    status: 'planned',
-    desc: '水力鼓风：水轮带皮囊活塞，把风送进炼铁炉。与水碓共用水轮，换个输出端。',
+    status: 'ready',
+    preview: 'assets/previews/shuipai.jpg',
+    desc: '水力鼓风：水轮 → 凸轮 → 木扇风箱 → 炼铁炉。放在《天工开物》生熟炼铁炉旁，看风量如何变成炉温。',
   },
   {
     id: 'longgushuiche',
