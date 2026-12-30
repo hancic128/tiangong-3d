@@ -60,8 +60,9 @@ export const CATALOG = [
     title: '风车（扬谷）',
     chapter: '粹精第四 · 攻稻',
     category: 'grain',
-    status: 'planned',
-    desc: '摇出气流，糠秕与谷粒按轻重分开。气固两相，全靠风速与截面。',
+    status: 'ready',
+    preview: 'assets/previews/fengche.jpg',
+    desc: '摇出气流，按终速把谷与秕分开。风太小分不干净、风太大把谷吹走——有效分离率是驼峰形，存在最佳转速。',
   },
   {
     id: 'zaozhu',
