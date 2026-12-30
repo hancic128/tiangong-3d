@@ -310,4 +310,37 @@ export const CATALOG = [
     status: 'planned',
     desc: '麦芽、糯米、糖化、熬糖：麦芽糖的酶解与浓缩。',
   },
+
+  {
+    id: 'chiyan',
+    title: '池盐',
+    chapter: '作咸第五 · 池盐',
+    category: 'salt',
+    status: 'planned',
+    desc: '盐池（解池）日晒成盐：池水、盐层、捞盐——与海盐、井盐对照。',
+  },
+  {
+    id: 'zaozhipi',
+    title: '造皮纸',
+    chapter: '杀青第十三 · 造皮纸',
+    category: 'paper',
+    status: 'planned',
+    desc: '楮皮/桑皮造纸：蒸煮、沤洗、打浆、抄纸——和竹纸对照看不同纤维。',
+  },
+  {
+    id: 'zhen',
+    title: '针',
+    chapter: '锤锻第十 · 针',
+    category: 'metal',
+    status: 'planned',
+    desc: '细铁拉丝、锉磨、钻孔——一枚针的「身如细针，必用铁线」。',
+  },
+  {
+    id: 'jiegao',
+    title: '桔槔',
+    chapter: '乃粒第一 · 水利',
+    category: 'water',
+    status: 'planned',
+    desc: '一端石头、一端水桶的杠杆：省力不省功，取水连打。',
+  },
 ];
