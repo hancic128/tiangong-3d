@@ -32,10 +32,11 @@ import yixi from './yixi/index.js';
 import cansang from './cansang/index.js';
 import huoyao from './huoyao/index.js';
 import zhu from './zhu/index.js';
+import chiyan from './chiyan/index.js';
 import guanxiang from './guanxiang/index.js';
 import zaotang from './zaotang/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing, zhuanwa, long, che, liantie, yixi, cansang, huoyao, zhu];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing, zhuanwa, long, che, liantie, yixi, cansang, huoyao, zhu, chiyan];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {

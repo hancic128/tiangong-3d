@@ -323,8 +323,9 @@ export const CATALOG = [
     title: '池盐',
     chapter: '作咸第五 · 池盐',
     category: 'salt',
-    status: 'planned',
-    desc: '盐池（解池）日晒成盐：池水、盐层、捞盐——与海盐、井盐对照。',
+    status: 'ready',
+    preview: 'assets/previews/chiyan.jpg',
+    desc: '天然盐湖卤水 → 畦陇日晒 → 盐层结晶 → 捞盐 → 盐堆。不设淋卤煎盐；畦面积、日照、风与南风共同决定蒸发和产量。',
   },
   {
     id: 'zaozhipi',
