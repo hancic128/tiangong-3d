@@ -386,4 +386,37 @@ export const CATALOG = [
     status: 'planned',
     desc: '银矿 → 灰吹法（铅的氧化除银）→ 白银：铅与银的分离。',
   },
+
+  {
+    id: 'fan',
+    title: '矾',
+    chapter: '燔石第十一 · 矾石',
+    category: 'stone',
+    status: 'planned',
+    desc: '矾石（明矾）：煅烧、水溶、结晶——白矾、胆矾、青矾的提纯。',
+  },
+  {
+    id: 'honghua',
+    title: '红花',
+    chapter: '彰施第三 · 红花',
+    category: 'textile',
+    status: 'planned',
+    desc: '红花采花、捣汁、洗、饼：红花染红与红花饼的制作。',
+  },
+  {
+    id: 'shinian',
+    title: '石碾',
+    chapter: '粹精第四 · 攻稻',
+    category: 'grain',
+    status: 'planned',
+    desc: '石碾 / 碾盘：畜力转碾，去壳、碾米，转速与碾米精度。',
+  },
+  {
+    id: 'tong',
+    title: '铜',
+    chapter: '五金第十四 · 铜',
+    category: 'metal',
+    status: 'planned',
+    desc: '铜矿（自然铜、孔雀石）→ 炉炼 → 铜：铜的冶炼与「倭铅」（锌）配黄铜。',
+  },
 ];
