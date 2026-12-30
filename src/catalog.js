@@ -295,8 +295,9 @@ export const CATALOG = [
     title: '火药',
     chapter: '佳兵第十五 · 火药料',
     category: 'arms',
-    status: 'planned',
-    desc: '硝、硫、炭三味配比：75:10:15 是今人黑火药配方，明代的「火药料」是另一套配比。',
+    status: 'ready',
+    preview: 'assets/previews/huoyao.jpg',
+    desc: '硝、硫、炭三味配比：硝石提纯收益递减、配比受木桶效应制约（硝不是越多越好）、细度与受潮决定燃速。',
   },
   {
     id: 'zhu',
