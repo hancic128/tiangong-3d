@@ -230,8 +230,9 @@ export const CATALOG = [
     title: '佳兵（弓弩）',
     chapter: '佳兵第十五',
     category: 'arms',
-    status: 'planned',
-    desc: '弓的弹性势能 ½kx²、弩机、箭重与射程；顺带看火药的三味配比。',
+    status: 'ready',
+    preview: 'assets/previews/jiabing.jpg',
+    desc: '弓弩的力学：拉距蓄能 ½kx²、箭重与空气阻力的最优、抛射角、弩机蓄能待发；火药配比为支线。',
   },
   {
     id: 'zhuyu',
