@@ -86,8 +86,9 @@ export const CATALOG = [
     title: '井盐',
     chapter: '作咸第五',
     category: 'salt',
-    status: 'planned',
-    desc: '顿钻凿井、竹筒汲卤、火煮成盐。深井与卤水，讲「钻井」这门技术。',
+    status: 'ready',
+    preview: 'assets/previews/jingyan.jpg',
+    desc: '铁锥顿凿、竹筒汲卤、中釜煎盐：井越深提卤越费功，卤水越淡单位盐耗柴越高，火候有窗口。',
   },
   {
     id: 'yao',
