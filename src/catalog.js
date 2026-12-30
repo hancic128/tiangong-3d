@@ -110,11 +110,12 @@ export const CATALOG = [
   },
   {
     id: 'zhouche',
-    title: '舟车（海舟）',
+    title: '舟车（漕舫）',
     chapter: '舟车第九',
     category: 'ship',
-    status: 'planned',
-    desc: '船体结构、榫接、水密隔舱。这一件建模量最大。',
+    status: 'ready',
+    preview: 'assets/previews/zhouche.jpg',
+    desc: '载重→吃水→超载；速度的代价是三次方（P∝v³）；船做大不是白得的。剖开看水密隔舱。',
   },
   {
     id: 'quexuan',

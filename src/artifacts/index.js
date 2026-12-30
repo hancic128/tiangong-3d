@@ -11,8 +11,9 @@ import huaji from './huaji/index.js';
 import fengche from './fengche/index.js';
 import yao from './yao/index.js';
 import jingyan from './jingyan/index.js';
+import zhouche from './zhouche/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {
