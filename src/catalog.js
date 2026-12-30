@@ -68,8 +68,9 @@ export const CATALOG = [
     title: '造竹纸',
     chapter: '杀青第十三',
     category: 'paper',
-    status: 'planned',
-    desc: '沤料、蒸煮、抄纸、压榨、烘干——一条完整的工艺链，比单机更能看出「工序」的意思。',
+    status: 'ready',
+    preview: 'assets/previews/zaozhu.jpg',
+    desc: '斩竹漂塘 → 煮楻 → 抄纸 → 压榨 → 焙干：一条完整工艺链。加石灰、泡几天、抄几层，纸的克重和日产量互相牵制。',
   },
   {
     id: 'zaotang',
