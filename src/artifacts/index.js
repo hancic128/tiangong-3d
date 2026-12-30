@@ -20,10 +20,11 @@ import yezhu from './yezhu/index.js';
 import zhisi from './zhisi/index.js';
 import chuiduan from './chuiduan/index.js';
 import haiyan from './haiyan/index.js';
+import gaoye from './gaoye/index.js';
 import guanxiang from './guanxiang/index.js';
 import zaotang from './zaotang/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {

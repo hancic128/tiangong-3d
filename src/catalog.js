@@ -202,8 +202,9 @@ export const CATALOG = [
     title: '膏液（榨油）',
     chapter: '膏液第十二',
     category: 'oil',
-    status: 'planned',
-    desc: '蒸炒料→包饼→入榨→加楔→出油。楔子是省力的斜面——小力换大压。',
+    status: 'ready',
+    preview: 'assets/previews/gaoye.jpg',
+    desc: '蒸炒→包饼→入榨→加楔→出油。楔子小力换大压、代价是行程；蒸炒温度有窗口；压力收益递减。',
   },
   {
     id: 'chuiduan',
