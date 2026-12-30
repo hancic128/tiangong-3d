@@ -152,8 +152,9 @@ export const CATALOG = [
     title: '燔石',
     chapter: '燔石第十一',
     category: 'stone',
-    status: 'planned',
-    desc: '石灰窑煅烧（CaCO₃→CaO+CO₂）：温度窗口，生烧与过火；煤、矾、硫的对照。',
+    status: 'ready',
+    preview: 'assets/previews/fanshi.jpg',
+    desc: '石灰窑煅烧（CaCO₃→CaO+CO₂）：温度窗口，生烧与过火；燃料×风量相乘决定窑温；煅烧时间也有最优区间。',
   },
   {
     id: 'mo',
