@@ -18,6 +18,8 @@ export const CATEGORIES = [
   { id: 'stone',   label: '燔石 · 矿冶' },
   { id: 'wine',    label: '曲糵 · 酿造' },
   { id: 'oil',     label: '膏液 · 榨油' },
+  { id: 'arms',    label: '佳兵 · 弓弩' },
+  { id: 'jade',    label: '珠玉' },
   { id: 'lost',    label: '缺卷' },
 ];
 
@@ -208,5 +210,30 @@ export const CATALOG = [
     category: 'metal',
     status: 'planned',
     desc: '铁锤、砧、炉火：锤击能量、温度与锻打次数；退火与淬火。',
+  },
+
+  {
+    id: 'zhangshi',
+    title: '彰施（染色）',
+    chapter: '彰施第三',
+    category: 'textile',
+    status: 'planned',
+    desc: '蓝淀、红花、槐花：染色不是「泡进去」，是浸染次数、媒染、氧化的配合。',
+  },
+  {
+    id: 'jiabing',
+    title: '佳兵（弓弩）',
+    chapter: '佳兵第十五',
+    category: 'arms',
+    status: 'planned',
+    desc: '弓的弹性势能 ½kx²、弩机、箭重与射程；顺带看火药的三味配比。',
+  },
+  {
+    id: 'zhuyu',
+    title: '珠玉',
+    chapter: '珠玉第十八',
+    category: 'jade',
+    status: 'planned',
+    desc: '采珠、玉料、硬度与光泽：怎么用最朴素的办法分辨珠玉。',
   },
 ];
