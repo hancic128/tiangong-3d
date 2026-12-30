@@ -4,6 +4,10 @@
 > 每件器物 = 一个模块；外壳、证据等级体系、测试流水线共用。
 > **线上：<https://tg.hancic.site/>** ｜ 当前器物：**水碓**（《天工开物·粹精第四·攻稻》）
 
+[![线上截图](docs/live.png)](https://tg.hancic.site/)
+
+源码：<https://github.com/hancic128/tiangong-3d>
+
 系列结构：
 
 ```
