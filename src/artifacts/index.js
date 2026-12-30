@@ -7,8 +7,9 @@ import tongche from './tongche/index.js';
 import shuipai from './shuipai/index.js';
 import longgushuiche from './longgushuiche/index.js';
 import zaozhu from './zaozhu/index.js';
+import huaji from './huaji/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {

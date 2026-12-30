@@ -101,8 +101,9 @@ export const CATALOG = [
     title: '花机（提花织机）',
     chapter: '乃服第二',
     category: 'textile',
-    status: 'planned',
-    desc: '「花本」就是程序。把提花机与二进制、打孔卡、计算机史连起来讲。',
+    status: 'ready',
+    preview: 'assets/previews/huaji.jpg',
+    desc: '「花本」就是程序：row×col 的 0/1 矩阵，行是每一梭、列是每一根经线。换花本即换布面图案——联到二进制与打孔卡去看。',
   },
   {
     id: 'zhouche',
