@@ -351,4 +351,37 @@ export const CATALOG = [
     status: 'planned',
     desc: '一端石头、一端水桶的杠杆：省力不省功，取水连打。',
   },
+
+  {
+    id: 'haizhou',
+    title: '海舟',
+    chapter: '舟车第九 · 海舟',
+    category: 'ship',
+    status: 'planned',
+    desc: '海舟：水密隔舱、舵、帆、压舱、季风。与漕舫对照看内河船与海船的差别。',
+  },
+  {
+    id: 'meitan',
+    title: '煤炭',
+    chapter: '燔石第十一 · 煤炭',
+    category: 'stone',
+    status: 'planned',
+    desc: '煤炭：井巷开采、排水、通风、瓦斯；一块煤怎样从地底来到炉边。',
+  },
+  {
+    id: 'zhuqian',
+    title: '铸钱',
+    chapter: '冶铸第八 · 钱',
+    category: 'metal',
+    status: 'planned',
+    desc: '母钱翻砂、浇铸、锉边：一枚铜钱是怎样批量造出来的。',
+  },
+  {
+    id: 'yin',
+    title: '银',
+    chapter: '五金第十四 · 银',
+    category: 'metal',
+    status: 'planned',
+    desc: '银矿 → 灰吹法（铅的氧化除银）→ 白银：铅与银的分离。',
+  },
 ];
