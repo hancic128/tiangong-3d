@@ -310,8 +310,9 @@ export const CATALOG = [
     title: '饴饧（麦芽糖）',
     chapter: '甘嗜第六 · 饴饧',
     category: 'salt',
-    status: 'planned',
-    desc: '麦芽、糯米、糖化、熬糖：麦芽糖的酶解与浓缩。',
+    status: 'ready',
+    preview: 'assets/previews/yixi.jpg',
+    desc: '麦芽、糯米、糖化、熬糖：酶量收益递减、糖化温度/时间双窗口、熬糖浓度-白度权衡。',
   },
 
   {

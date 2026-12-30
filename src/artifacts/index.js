@@ -28,10 +28,11 @@ import zhuanwa from './zhuanwa/index.js';
 import long from './long/index.js';
 import che from './che/index.js';
 import liantie from './liantie/index.js';
+import yixi from './yixi/index.js';
 import guanxiang from './guanxiang/index.js';
 import zaotang from './zaotang/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing, zhuanwa, long, che, liantie];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing, zhuanwa, long, che, liantie, yixi];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {
