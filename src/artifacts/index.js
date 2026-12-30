@@ -1,0 +1,12 @@
+/**
+ * 器物注册表。
+ * 新增一件器物：在 artifacts/<id>/ 下按契约实现，然后在此登记即可。
+ */
+import shuidui from './shuidui/index.js';
+
+export const ARTIFACTS = [shuidui];
+export const DEFAULT_ARTIFACT = 'shuidui';
+
+export function findArtifact(id) {
+  return ARTIFACTS.find((a) => a.id === id) || ARTIFACTS[0];
+}

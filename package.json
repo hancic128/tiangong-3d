@@ -1,0 +1,25 @@
+{
+  "name": "tiangong-3d",
+  "version": "1.0.0",
+  "description": "《天工开物》3D 交互教具系列",
+  "scripts": {
+    "test": "node test/sim.test.mjs",
+    "serve": "node tools/serve.mjs",
+    "deploy:static": "bash scripts/deploy-static.sh"
+  },
+  "keywords": [
+    "tiangong",
+    "three.js",
+    "3d",
+    "education"
+  ],
+  "author": "hancic",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
