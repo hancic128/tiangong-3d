@@ -157,7 +157,7 @@ export function initUI({ sim, hooks, data }) {
     const hasImg = !!img.src;
     wrap.innerHTML = `
       ${hasImg ? `<img class="plate" src="${img.src}" alt="${img.alt || img.caption || ''}" />`
-        : '<div class="blk tech"><div class="lab">原刊本无此图（缺卷）</div><p>' + (img.note || '这两卷宋应星「临梓删去」，原刊本没有插图。') + '</p></div>'}
+        : `<div class="blk tech"><div class="lab">${img.heading || '插图说明'}</div><p>${img.note || '原刊本无此图。'}</p></div>`}
       ${hasImg ? `<p class="credit">${img.caption || ''}　${img.credit || ''}</p>
       <div class="blk tech" style="margin-top:16px">
         <div class="lab">读图提示</div>

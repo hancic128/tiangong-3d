@@ -221,8 +221,9 @@ export const CATALOG = [
     title: '彰施（染色）',
     chapter: '彰施第三',
     category: 'textile',
-    status: 'planned',
-    desc: '蓝淀、红花、槐花：染色不是「泡进去」，是浸染次数、媒染、氧化的配合。',
+    status: 'ready',
+    preview: 'assets/previews/zhangshi.jpg',
+    desc: '蓝草沤靛、石灰沉淀、入缸浸染、明矾媒染、靛白氧化成蓝。浸染次数越多越深，但每次增量越来越小——一条可算的收益递减曲线。',
   },
   {
     id: 'jiabing',
