@@ -238,7 +238,8 @@ export const CATALOG = [
     title: '珠玉',
     chapter: '珠玉第十八',
     category: 'jade',
-    status: 'planned',
-    desc: '采珠、玉料、硬度与光泽：怎么用最朴素的办法分辨珠玉。',
+    status: 'ready',
+    preview: 'assets/previews/zhuyu.jpg',
+    desc: '采珠、育珠、玉料：珠层厚度决定光泽；辨玉要「刀 + 水」配合——硬度和密度一起看。',
   },
 ];
