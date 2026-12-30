@@ -15,7 +15,41 @@ export const CATEGORIES = [
   { id: 'paper',   label: '杀青 · 丹青' },
   { id: 'salt',    label: '作咸 · 甘嗜' },
   { id: 'ship',    label: '舟车' },
+  { id: 'stone',   label: '燔石 · 矿冶' },
+  { id: 'wine',    label: '曲糵 · 酿造' },
   { id: 'lost',    label: '缺卷' },
+  {
+    id: 'yezhu',
+    title: '冶铸',
+    chapter: '冶铸第八',
+    category: 'metal',
+    status: 'planned',
+    desc: '铜锡配比、熔炉、泥范、浇铸、冷却——铸一件钟鼎的工艺链。',
+  },
+  {
+    id: 'fanshi',
+    title: '燔石',
+    chapter: '燔石第十一',
+    category: 'stone',
+    status: 'planned',
+    desc: '石灰窑煅烧（CaCO₃→CaO+CO₂）：温度窗口，生烧与过火；煤、矾、硫的对照。',
+  },
+  {
+    id: 'mo',
+    title: '墨',
+    chapter: '丹青第十六',
+    category: 'paper',
+    status: 'planned',
+    desc: '取烟 → 和胶 → 杵捣 → 成型 → 晾干。胶多胶少、杵多少，都有讲究。',
+  },
+  {
+    id: 'qunie',
+    title: '曲糵',
+    chapter: '曲糵第十七',
+    category: 'wine',
+    status: 'planned',
+    desc: '制曲：蒸料、踏曲、发酵、吹变凉风。温度太高烧曲、太低不发。',
+  },
 ];
 
 export const CATALOG = [
