@@ -17,6 +17,7 @@ export const CATEGORIES = [
   { id: 'ship',    label: '舟车' },
   { id: 'stone',   label: '燔石 · 矿冶' },
   { id: 'wine',    label: '曲糵 · 酿造' },
+  { id: 'oil',     label: '膏液 · 榨油' },
   { id: 'lost',    label: '缺卷' },
 ];
 
@@ -174,5 +175,38 @@ export const CATALOG = [
     status: 'ready',
     preview: 'assets/previews/qunie.jpg',
     desc: '酒母、神曲、丹曲：温度太低不发、太高烧曲；上架太短曲未熟、太长老化；吹变/凉风决定品质与产能。',
+  },
+
+  {
+    id: 'haiyan',
+    title: '海盐',
+    chapter: '作咸第五 · 海水盐',
+    category: 'salt',
+    status: 'planned',
+    desc: '海盐：布灰、淋卤、煎晒。日晒与风会加快蒸发，但卤太淡就得多烧柴。',
+  },
+  {
+    id: 'zhisi',
+    title: '治丝',
+    chapter: '乃服第二 · 治丝',
+    category: 'textile',
+    status: 'planned',
+    desc: '蚕茧煮练、索绪、缫丝、牵经：一茧出多少丝，车转多快，断头率如何。',
+  },
+  {
+    id: 'gaoye',
+    title: '膏液（榨油）',
+    chapter: '膏液第十二',
+    category: 'oil',
+    status: 'planned',
+    desc: '蒸炒料→包饼→入榨→加楔→出油。楔子是省力的斜面——小力换大压。',
+  },
+  {
+    id: 'chuiduan',
+    title: '锤锻',
+    chapter: '锤锻第十',
+    category: 'metal',
+    status: 'planned',
+    desc: '铁锤、砧、炉火：锤击能量、温度与锻打次数；退火与淬火。',
   },
 ];
