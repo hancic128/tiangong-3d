@@ -24,7 +24,9 @@ export const META = {
   image: {
     src: 'assets/shuidui-tiangong.png',
     caption: '《天工开物》水碓图',
+    alt: '《天工开物》水碓图：立式水轮下临水流，水平碓轴上装有拨板，左侧四副石臼排列。',
     credit: '原版木刻插图，数字化自书格 shuge.org（法国国家图书馆藏涂本），CC BY 4.0',
+    note: '右侧为立式大轮，下缘没入水中受冲；横贯全图的是碓轴，轴上每隔一段插出一块短横木（即拨板）；左下方一字排开的是四副石臼，每副上方有一根斜木杆。画工用的是木刻的写意笔法，透视并不严格——器物的真实尺度与受力关系，以本教具的复原模型为准。',
   },
   disclaimer:
     '本教具的机构复原依据宋本原文与现代研究文献；凡非宋本原载的尺寸、转速、产量，一律标注为「复原值」，不得引作史料。',
@@ -446,3 +448,23 @@ export const SOURCES = [
     url: 'http://lib.gxdfz.org.cn/view-c78-122.html',
   },
 ];
+
+
+/** 读数面板定义（外壳按此渲染）。scale 为显示倍率。 */
+export const READOUTS = [
+  { id: 'Q',      label: '流量',           unit: 'L/s',  dec: 0, scale: 1000 },
+  { id: 'P',      label: '可用功率',       unit: 'kW',   dec: 2, scale: 0.001 },
+  { id: 'rpm',    label: '水轮转速',       unit: '转/分', dec: 1, hi: true },
+  { id: 'fpm',    label: '舂击频率',       unit: '次/分', dec: 0, hi: true },
+  { id: 'Wlift',  label: '单次冲击能',     unit: 'J',    dec: 0 },
+  { id: 'hHead',  label: '杵抬起高度',     unit: 'm',    dec: 3 },
+  { id: 'tauMax', label: '射流可给最大转矩', unit: 'N·m', dec: 0 },
+  { id: 'tauPeak',label: '拨板所需峰值转矩', unit: 'N·m', dec: 0 },
+  { id: 'duty',   label: '接合占空比',     unit: '%',    dec: 0, scale: 100 },
+  { id: 'fallT',  label: '自由落体时间',   unit: 's',    dec: 3 },
+  { id: 'kgPerDay', label: '理论日产',     unit: 'kg',   dec: 0 },
+  { id: 'vsHuman',  label: '较人力舂米',   unit: '倍',   dec: 1 },
+];
+
+/** 传送链（外壳按此渲染，derive().bottleneck 指向环节下标）。 */
+export const CHAIN = ['溪流', '闸板', '引水槽', '立式水轮', '碓轴', '拨板', '碓杆', '石杵', '石臼', '米'];

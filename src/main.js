@@ -89,6 +89,26 @@ const sub = document.querySelector('.titles p');
 if (h1) h1.textContent = DATA.META.title;
 if (sub) sub.textContent = `${DATA.META.subtitle} · ${DATA.META.author}`;
 
+// 反馈入口：按器物标题与地址预填 GitHub Issue
+{
+  const fb = document.getElementById('btnFeedback');
+  if (fb) {
+    const title = `[${DATA.META.title}] 反馈`;
+    const body = [
+      `**器物**：${DATA.META.title}（${DATA.META.chapter}）`,
+      `**页面**：${location.origin}${location.pathname}${location.search}`,
+      '',
+      '**我看到的**：',
+      '',
+      '**我期望的**：',
+      '',
+      '**浏览器 / 设备**：',
+    ].join('\n');
+    fb.href = 'https://github.com/hancic128/tiangong-3d/issues/new?title=' +
+      encodeURIComponent(title) + '&body=' + encodeURIComponent(body) + '&labels=feedback';
+  }
+}
+
 const sim = new ART.Sim();
 const world = ART.build(scene, sim);
 
@@ -96,12 +116,7 @@ const ui = initUI({
   sim,
   data: DATA,
   hooks: {
-    onParam(id, value) {
-      if (id === 'N' || id === 'K') {
-        world.rebuildPestles();
-        world.rebuildCams();
-      }
-    },
+    onParam(id, value) { world.onParam?.(id, value); },
     onPassage() {},
   },
 });
@@ -146,13 +161,8 @@ canvas.addEventListener('pointerup', (e) => {
 
 /* ---------------- 视角预设 ---------------- */
 
-const VIEWS = {
-  overview: { pos: [7.2, 3.05, 7.6], tgt: [2.0, 1.30, -0.85], clip: false },
-  wheel: { pos: [2.7, 1.85, 3.2], tgt: [0.05, 1.40, 0.0], clip: false },
-  cam: { pos: [3.25, 2.15, 1.75], tgt: [2.0, 1.30, 0.0], clip: false },
-  pestle: { pos: [6.5, 1.55, -1.75], tgt: [2.1, 0.80, -2.95], clip: false },
-  section: { pos: [3.3, 1.75, 5.4], tgt: [1.85, 1.05, -1.3], clip: true },
-};
+const VIEWS = Object.fromEntries((ART.views || []).map((v) => [v.id, v]));
+const VIEW_LIST = ART.views || [];
 
 let camAnim = null;
 function goView(name) {
@@ -167,9 +177,18 @@ function goView(name) {
   const clipOn = $('#clipOn');
   if (v.clip && !clipOn.checked) { clipOn.checked = true; applyClip(); }
 }
-document.querySelectorAll('[data-view]').forEach((b) => {
-  b.addEventListener('click', () => goView(b.dataset.view));
-});
+// 视角按钮由器物提供，动态生成
+{
+  const box = $('#viewBtns');
+  for (const v of VIEW_LIST) {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.dataset.view = v.id;
+    b.textContent = v.label;
+    b.addEventListener('click', () => goView(v.id));
+    box.appendChild(b);
+  }
+}
 
 /** 立即到位（不做过渡），供截图与程序化调用。 */
 function snapView(name) {
@@ -186,6 +205,11 @@ function snapView(name) {
 
 const clipOn = $('#clipOn');
 const clipPos = $('#clipPos');
+if (ART.clip) {
+  clipPos.min = ART.clip.min;
+  clipPos.max = ART.clip.max;
+  if (ART.clip.def != null) clipPos.value = ART.clip.def;
+}
 function applyClip() {
   world.setClipping(clipOn.checked, parseFloat(clipPos.value));
 }
@@ -225,18 +249,22 @@ btnLabels.addEventListener('click', () => {
 });
 
 const btnRoof = $('#btnRoof');
+if (typeof world.setRoofVisible !== 'function') btnRoof.style.display = 'none';
 btnRoof.addEventListener('click', () => {
   const on = btnRoof.getAttribute('aria-pressed') !== 'true';
   btnRoof.setAttribute('aria-pressed', String(on));
-  world.setRoofVisible(on);
+  world.setRoofVisible?.(on);
 });
 
 /* ---------------- 键盘 ---------------- */
 
 addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  const map = { '1': 'overview', '2': 'wheel', '3': 'cam', '4': 'pestle', '5': 'section' };
-  if (map[e.key]) { goView(map[e.key]); return; }
+  const key = e.key;
+  if (/^[1-9]$/.test(key)) {
+    const v = VIEW_LIST[Number(key) - 1];
+    if (v) { goView(v.id); return; }
+  }
   if (e.key === ' ') { e.preventDefault(); btnPlay.click(); }
   if (e.key === 'c' || e.key === 'C') { clipOn.checked = !clipOn.checked; applyClip(); }
   if (e.key === 'l' || e.key === 'L') btnLabels.click();
@@ -269,7 +297,7 @@ function animate() {
   // 撞击 → 谷壳飞溅
   const impacts = sim.drainImpacts();
   if (impacts.length) {
-    for (const im of impacts) world.burstHusks(im.pestle);
+    for (const im of impacts) world.burstHusks?.(im.pestle);
   }
 
   world.update(dt, d);
@@ -306,7 +334,7 @@ addEventListener('resize', () => {
 
 sim.spinUp(60);   // 先把水轮带到稳态，打开页面机器就在转
 
-ui.showPart('cam');
+ui.showPart((DATA.PARTS[0] || {}).id);
 goView('overview');
 ui.update(sim.derive());
 renderer.render(scene, camera);

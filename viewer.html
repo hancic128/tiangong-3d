@@ -36,11 +36,8 @@
   </div>
   <div class="topActions">
     <a class="chip" href="./" title="返回目录">目录</a>
-    <button class="chip" data-view="overview">全景</button>
-    <button class="chip" data-view="wheel">水轮</button>
-    <button class="chip" data-view="cam">拨板</button>
-    <button class="chip" data-view="pestle">碓与臼</button>
-    <button class="chip" data-view="section">剖视</button>
+    <a class="chip" id="btnFeedback" href="https://github.com/hancic128/tiangong-3d/issues/new" target="_blank" rel="noopener" title="反馈问题或建议">反馈</a>
+    <span id="viewBtns" style="display:inline-flex;gap:6px"></span>
     <button class="chip" id="btnLabels" aria-pressed="true">标记</button>
     <button class="chip" id="btnRoof" aria-pressed="true">屋顶</button>
     <button class="chip" id="btnPanelLeft" aria-pressed="true">参数</button>
@@ -102,7 +99,7 @@
   <div class="grp hint">拖拽旋转 · 滚轮缩放 · 点击机器上的金色标记看部件</div>
 </footer>
 
-<div id="loading"><div class="spin"></div><span>正在构建水碓…</span></div>
+<div id="loading"><div class="spin"></div><span>正在构建场景…</span></div>
 
 <script type="module" src="./src/main.js"></script>
 </body>

@@ -152,10 +152,32 @@ export class WaterPestleSim {
     else if (tauMax < tauPeak) status = 'jam';
     else if (wSteady < 0.35) status = 'creep';
 
+    const fpm = fImpact * 60;
+    const vsHuman = fpm / 20;   // 人力舂米约 1 杵/3 秒 = 20 次/分
+
+    let statusText, statusLevel = 'ok', bottleneck = -1, chainNote;
+    if (status === 'dry') {
+      statusText = '闸门关闭：无水，水轮停转。';
+      statusLevel = 'idle'; bottleneck = 1;
+      chainNote = '水是唯一的动力源。闸门一关，整条链就断了。';
+    } else if (status === 'jam') {
+      statusText = `推不动：射流最多给出 ${tauMax.toFixed(0)} N·m，而拨板压杵需要 ${tauPeak.toFixed(0)} N·m。` +
+        '宋应星的办法是「值流水少而地窄者，或两三臼」——减少臼数。';
+      statusLevel = 'warn'; bottleneck = 5;
+      chainNote = '瓶颈在<b>拨板压杵</b>这一环：不是水不够多，而是一次要抬起的重量太大。';
+    } else if (status === 'creep') {
+      statusText = `吃力：射流只勉强够用，转速 ${((wSteady / (2 * Math.PI)) * 60).toFixed(2)} 转/分。减小碓数或加大水头可解。`;
+      statusLevel = 'warn'; bottleneck = 4;
+      chainNote = '瓶颈在<b>碓轴</b>：水给的转矩只够慢慢转。';
+    } else {
+      statusText = `运转正常。负载占空比 ${(duty * 100).toFixed(0)}%，每转舂击 ${nCams} 次。`;
+      chainNote = '水的能量 → 轮的转动 → 拨板的凸轮 → 杠杆 → 石杵的重量 → 谷壳的破裂。';
+    }
+
     return {
       Q, vJet, P, tauMax, tauPeak, tauAvg, duty, nCams, ratio,
-      hHead, Wlift, force, wSteady, fImpact, kgPerHour, kgPerDay, fallT,
-      betaMax, status,
+      hHead, Wlift, force, wSteady, fImpact, fpm, kgPerHour, kgPerDay, fallT,
+      betaMax, status, statusText, statusLevel, bottleneck, chainNote, vsHuman,
       rpm: (wSteady / (2 * Math.PI)) * 60,
     };
   }

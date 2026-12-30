@@ -28,6 +28,29 @@ export function initUI({ sim, hooks, data }) {
     row.appendChild(val);
     wrap.appendChild(row);
 
+    if (def.toggle) {
+      const lab = document.createElement('label');
+      lab.className = 'sw';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!sim.p[def.id];
+      const txt = document.createElement('span');
+      txt.textContent = def.onLabel || def.name;
+      lab.appendChild(cb); lab.appendChild(txt);
+      wrap.appendChild(lab);
+      cb.addEventListener('change', () => {
+        sim.set(def.id, cb.checked ? 1 : 0);
+        hooks.onParam(def.id, cb.checked ? 1 : 0);
+      });
+      val.textContent = cb.checked ? (def.onLabel || '开') : (def.offLabel || '关');
+      cb.addEventListener('change', () => {
+        val.textContent = cb.checked ? (def.onLabel || '开') : (def.offLabel || '关');
+      });
+      paramInputs[def.id] = { input: cb, val, fmt: () => (cb.checked ? '开' : '关') };
+      paramsBox.appendChild(wrap);
+      continue;
+    }
+
     const input = document.createElement('input');
     input.type = 'range';
     input.min = def.min; input.max = def.max; input.step = def.step;
@@ -55,50 +78,26 @@ export function initUI({ sim, hooks, data }) {
 
   /* ---------------- 读数 ---------------- */
 
-  const RO = [
-    { k: '流量', id: 'Q', u: 'L/s', dec: 0, hi: false },
-    { k: '可用功率', id: 'P', u: 'kW', dec: 2 },
-    { k: '水轮转速', id: 'rpm', u: '转/分', dec: 1, hi: true },
-    { k: '舂击频率', id: 'fpm', u: '次/分', dec: 0, hi: true },
-    { k: '单次冲击能', id: 'E', u: 'J', dec: 0 },
-    { k: '杵抬起高度', id: 'h', u: 'm', dec: 3 },
-    { k: '射流可给最大转矩', id: 'tauMax', u: 'N·m', dec: 0 },
-    { k: '拨板所需峰值转矩', id: 'tauPeak', u: 'N·m', dec: 0 },
-    { k: '接合占空比', id: 'duty', u: '%', dec: 0 },
-    { k: '自由落体时间', id: 'fallT', u: 's', dec: 3 },
-    { k: '理论日产', id: 'kgDay', u: 'kg', dec: 0 },
-    { k: '较人力舂米', id: 'vsHuman', u: '倍', dec: 1 },
-  ];
+  const RO = data.READOUTS || [];
   const roBox = $('#readouts');
   const roEls = {};
   for (const r of RO) {
     const n = el('div', 'ro' + (r.hi ? ' hi' : ''));
-    n.appendChild(el('div', 'k', r.k));
+    n.appendChild(el('div', 'k', r.label));
     const v = el('div', 'v', '—');
     n.appendChild(v);
     roBox.appendChild(n);
-    roEls[r.id] = { v, dec: r.dec, u: r.u };
+    roEls[r.id] = { v, dec: r.dec ?? 0, unit: r.unit ?? '', scale: r.scale ?? 1 };
   }
 
   const statusBox = $('#status');
 
   /* ---------------- 传送链 ---------------- */
 
-  const CHAIN = [
-    ['溪流', 'Q'],
-    ['闸板', 'gate'],
-    ['引水槽', null],
-    ['立式水轮', 'wheel'],
-    ['碓轴', null],
-    ['拨板', 'cam'],
-    ['碓杆', null],
-    ['石杵', null],
-    ['石臼', null],
-    ['米', null],
-  ];
+  const CHAIN = data.CHAIN || [];
   const chainBox = $('#chain');
   const chainNodes = [];
-  CHAIN.forEach(([name], i) => {
+  CHAIN.forEach((name, i) => {
     if (i) chainBox.appendChild(el('span', 'arrow', '→'));
     const n = el('span', 'node', name);
     chainBox.appendChild(n);
@@ -133,8 +132,8 @@ export function initUI({ sim, hooks, data }) {
   const tabText = $('#tabText');
   {
     const head = el('div', 'blk');
-    head.innerHTML = `<div class="lab">卷中 · 粹精第四 · 攻稻</div>
-      <p>底本：明崇祯十年（1637）涂绍煃刊本（涂本）。标点为今人整理，个别断句与版本文字可能有出入，已在相应处标注。</p>`;
+    head.innerHTML = `<div class="lab">${META.chapter}</div>
+      <p>底本：${META.edition}。标点为今人整理，个别断句与版本文字可能有出入，已在相应处标注。</p>`;
     tabText.appendChild(head);
     for (const seg of PASSAGE) {
       const n = el('div', 'passage');
@@ -155,11 +154,11 @@ export function initUI({ sim, hooks, data }) {
   {
     const wrap = el('div');
     wrap.innerHTML = `
-      <img class="plate" src="${META.image.src}" alt="《天工开物》水碓图：立式水轮下临水流，水平碓轴上装有拨板，左侧四副石臼排列。" />
+      <img class="plate" src="${META.image.src}" alt="${META.image.alt || META.image.caption}" />
       <p class="credit">${META.image.caption}　${META.image.credit}</p>
       <div class="blk tech" style="margin-top:16px">
         <div class="lab">读图提示</div>
-        <p>右侧为立式大轮，下缘没入水中受冲；横贯全图的是碓轴，轴上每隔一段插出一块短横木（即拨板）；左下方一字排开的是四副石臼，每副上方有一根斜木杆。画工用的是木刻的写意笔法，透视并不严格——器物的真实尺度与受力关系，以本教具的复原模型为准。</p>
+        <p>${META.image.note || ''}</p>
       </div>
       <div class="blk tech">
         <div class="lab">版权</div>
@@ -228,41 +227,17 @@ export function initUI({ sim, hooks, data }) {
 
   /* ---------------- 每帧刷新 ---------------- */
 
-  let lastStatus = '';
+  let lastStatus = '', lastNote = '';
   function update(d) {
-    const set = (id, val) => {
-      const e = roEls[id];
-      e.v.innerHTML = `${Number(val).toFixed(e.dec)}<small>${e.u}</small>`;
-    };
-    set('Q', d.Q * 1000);
-    set('P', d.P / 1000);
-    set('rpm', d.rpm);
-    set('fpm', d.fImpact * 60);
-    set('E', d.Wlift);
-    set('h', d.hHead);
-    set('tauMax', d.tauMax);
-    set('tauPeak', d.tauPeak);
-    set('duty', d.duty * 100);
-    set('fallT', d.fallT);
-    set('kgDay', d.kgPerDay);
-    // 人力舂米：约 1 杵 / 3 秒 = 20 次/分
-    const human = 20;
-    const fpm = d.fImpact * 60;
-    set('vsHuman', fpm / human);
-
-    // 状态
-    let txt, cls = '';
-    if (d.status === 'dry') { txt = '闸门关闭：无水，水轮停转。'; cls = 'idle'; }
-    else if (d.status === 'jam') {
-      txt = `推不动：射流最多给出 ${d.tauMax.toFixed(0)} N·m，而拨板压杵需要 ${d.tauPeak.toFixed(0)} N·m。` +
-            '宋应星的办法是「值流水少而地窄者，或两三臼」——减少臼数。';
-      cls = 'warn';
-    } else if (d.status === 'creep') {
-      txt = `吃力：射流只勉强够用，转速 ${d.rpm.toFixed(2)} 转/分。减小碓数或加大水头可解。`;
-      cls = 'warn';
-    } else {
-      txt = `运转正常。负载占空比 ${(d.duty * 100).toFixed(0)}%，每转舂击 ${d.nCams} 次。`;
+    for (const [id, e] of Object.entries(roEls)) {
+      const raw = d[id];
+      const val = (raw == null) ? NaN : raw * e.scale;
+      e.v.innerHTML = `${Number.isFinite(val) ? val.toFixed(e.dec) : '—'}<small>${e.unit}</small>`;
     }
+
+    // 状态提示（文案由器物自己提供）
+    const txt = d.statusText || '';
+    const cls = d.statusLevel || 'idle';
     if (txt !== lastStatus) {
       statusBox.className = 'status ' + cls;
       statusBox.innerHTML = txt;
@@ -270,15 +245,14 @@ export function initUI({ sim, hooks, data }) {
     }
 
     // 传送链：点亮瓶颈环节
-    const lit = d.status === 'jam' ? 5 : (d.status === 'creep' ? 4 : (d.status === 'dry' ? 1 : -1));
+    const lit = d.bottleneck ?? -1;
     chainNodes.forEach((n, i) => {
       n.classList.toggle('dim', lit >= 0 && i !== lit);
       if (lit >= 0 && i === lit) n.style.color = 'var(--vermilion)';
       else n.style.color = '';
     });
-    chainNote.innerHTML = d.status === 'jam'
-      ? '瓶颈在<b>拨板压杵</b>这一环：不是水不够多，而是一次要抬起的重量太大。'
-      : '水的能量 → 轮的转动 → 拨板的凸轮 → 杠杆 → 石杵的重量 → 谷壳的破裂。';
+    const note = d.chainNote || '';
+    if (note !== lastNote) { chainNote.innerHTML = note; lastNote = note; }
   }
 
   /* ---------------- 外部接口 ---------------- */

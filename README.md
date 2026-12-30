@@ -2,10 +2,11 @@
 
 > 把《天工开物》里的工艺，做成能剖切、能调参、能对答案的交互教具。
 > 每件器物 = 一个模块；外壳、证据等级体系、测试流水线共用。
-> **线上：<https://tg.hancic.site/>** ｜ 目录页（分类 + 预览）：<https://tg.hancic.site/>
+> **线上：<https://tg.hancic.site/>** ｜ 目录页（分类 + 预览）｜ 已上线：**水碓**（粹精第四·攻稻）、**筒车**（乃粒第一·水利）
 
-**页面结构**：`index.html` = 目录页（分类筛选 + 预览卡片）→ 点「水碓」进入 `viewer.html?a=shuidui`（3D 器物页）。
+**页面结构**：`index.html` = 目录页（分类筛选 + 预览卡片）→ 点卡片进入 `viewer.html?a=<id>`（3D 器物页）。
 新增器物时在 `src/catalog.js` 加一条目录项，在 `src/artifacts/index.js` 登记模块。
+反馈入口：目录页页头/页脚 + 器物页顶栏（GitHub Issue 预填 / 邮件）。
 
 [![线上截图](docs/live.png)](https://tg.hancic.site/)
 

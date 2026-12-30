@@ -60,8 +60,9 @@ console.log('\n【B2】目录页');
   await p2.waitForTimeout(800);
   const n = await p2.evaluate(() => document.querySelectorAll('#grid .card').length);
   ok(n >= 12, '目录页渲染卡片', String(n));
-  const ready = await p2.evaluate(() => document.querySelectorAll('#grid .card.ready').length);
-  ok(ready === 1, '已上线卡片 1 个', String(ready));
+  const ready = await p2.evaluate(() => [...document.querySelectorAll('#grid .card.ready')].map((c) => c.getAttribute('href')));
+  ok(ready.length === 2 && ready.some((h) => h.includes('shuidui')) && ready.some((h) => h.includes('tongche')),
+    '已上线卡片 2 个（水碓、筒车）', JSON.stringify(ready));
   const btns = await p2.evaluate(() => document.querySelectorAll('#filters .fbtn').length);
   ok(btns >= 2, '分类筛选按钮', String(btns));
   const img = await p2.evaluate(() => {
@@ -90,7 +91,7 @@ ok(counts.hotspots === 10, `10 个热点标记`, String(counts.hotspots));
 
 console.log('\n【D】仿真在跑');
 const s1 = await page.evaluate(() => ({ t: window.__tg.sim.time, th: window.__tg.sim.theta }));
-await page.waitForTimeout(1500);
+await page.waitForTimeout(5000);
 const s2 = await page.evaluate(() => ({ t: window.__tg.sim.time, th: window.__tg.sim.theta }));
 ok(s2.t > s1.t, '仿真时间推进', `${s1.t.toFixed(2)} → ${s2.t.toFixed(2)}`);
 ok(s2.th !== s1.th, '轮轴在转', `θ ${s1.th.toFixed(2)} → ${s2.th.toFixed(2)}`);
@@ -181,6 +182,41 @@ for (const [name] of views) {
   if (name === 'section') {
     await page.evaluate(() => { const c = document.querySelector('#clipOn'); if (c.checked) c.click(); });
   }
+}
+
+await page.close();
+
+console.log('\n【L】筒车器物页');
+{
+  const p3 = await browser.newPage({ viewport: { width: 1400, height: 800 } });
+  const errs3 = [];
+  p3.on('console', (m) => { if (m.type() === 'error') errs3.push(m.text()); });
+  p3.on('pageerror', (e) => errs3.push(e.message));
+  await p3.goto(`http://127.0.0.1:${PORT}/viewer.html?a=tongche`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await p3.waitForFunction(() => window.__tg, { timeout: 30000 });
+  await p3.waitForTimeout(1500);
+  const info = await p3.evaluate(() => ({
+    title: document.title,
+    rpm: +window.__tg.sim.derive().rpm.toFixed(2),
+    q: +window.__tg.sim.derive().qLiftH.toFixed(1),
+    parts: document.querySelectorAll('#tabPart .partHead').length,
+    views: document.querySelectorAll('[data-view]').length,
+    meshes: (() => { let n = 0; window.__tg.scene.traverse((o) => { if (o.isMesh) n++; }); return n; })(),
+  }));
+  ok(info.title.includes('筒车'), '标题为筒车', info.title);
+  ok(info.rpm > 0, '筒车在转', `${info.rpm} rpm`);
+  ok(info.q > 0, '筒车在提水', `${info.q} m³/h`);
+  ok(info.parts === 1, '默认显示部件卡');
+  ok(info.views === 5, '视角按钮 5 个');
+  ok(info.meshes > 100, '筒车场景网格数', String(info.meshes));
+  await p3.evaluate(() => window.__tg.sim.set('brake', 1));
+  await p3.waitForTimeout(400);
+  const rpmBrake = await p3.evaluate(() => window.__tg.sim.derive().rpm);
+  ok(rpmBrake === 0, '拴木止轮后不转');
+  const clean3 = errs3.filter((e) => !/favicon|404/i.test(e));
+  ok(clean3.length === 0, '筒车页无错误', clean3.slice(0, 3).join(' | '));
+  await p3.screenshot({ path: path.join(SHOTS, 'tongche.png') });
+  await p3.close();
 }
 
 const late = errors.filter((e) => !/favicon|404/i.test(e));

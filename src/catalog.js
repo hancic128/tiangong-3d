@@ -33,8 +33,9 @@ export const CATALOG = [
     title: '筒车',
     chapter: '乃粒第一 · 水利',
     category: 'water',
-    status: 'planned',
-    desc: '轮式提水：竹筒绕轮，水随筒上。《天工开物》写水碓「引水成功，即筒车灌田同一制度也」——两件互为注脚。',
+    status: 'ready',
+    preview: 'assets/previews/tongche.jpg',
+    desc: '立式水轮 + 一圈竹筒：轮下舀水，轮顶倾水入笕。原文「昼夜不息，百亩无忧」——这里能算出来。',
   },
   {
     id: 'shuipai',

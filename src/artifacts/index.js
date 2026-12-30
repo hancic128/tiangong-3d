@@ -3,8 +3,9 @@
  * 新增一件器物：在 artifacts/<id>/ 下按契约实现，然后在此登记即可。
  */
 import shuidui from './shuidui/index.js';
+import tongche from './tongche/index.js';
 
-export const ARTIFACTS = [shuidui];
+export const ARTIFACTS = [shuidui, tongche];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {
