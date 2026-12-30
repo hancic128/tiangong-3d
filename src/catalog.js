@@ -332,8 +332,9 @@ export const CATALOG = [
     title: '造皮纸',
     chapter: '杀青第十三 · 造皮纸',
     category: 'paper',
-    status: 'planned',
-    desc: '楮皮/桑皮造纸：蒸煮、沤洗、打浆、抄纸——和竹纸对照看不同纤维。',
+    status: 'ready',
+    preview: 'assets/previews/zaozhipi.jpg',
+    desc: '楮皮/桑皮造纸：纤维长度决定拉力，配方在强度和成本之间取舍；打浆有适宜窗口（欠打粗、过打短）；和竹纸对照。',
   },
   {
     id: 'zhen',
