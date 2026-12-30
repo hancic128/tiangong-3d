@@ -272,11 +272,12 @@ export const CATALOG = [
   },
   {
     id: 'che',
-    title: '车（舟车·车）',
+    title: '车',
     chapter: '舟车第九 · 车',
     category: 'ship',
-    status: 'planned',
-    desc: '轮、轴、辐、辕：车子的载重与牵引，滚动摩擦与轮径。',
+    status: 'ready',
+    preview: 'assets/previews/che.jpg',
+    desc: '轮、辐、毂、轴、辕与畜力：滚阻、轴摩擦与功率共同决定牵引力和行速；大轮省力但重心高。',
   },
 
   {
