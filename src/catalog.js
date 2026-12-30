@@ -341,8 +341,9 @@ export const CATALOG = [
     title: '针',
     chapter: '锤锻第十 · 针',
     category: 'metal',
-    status: 'planned',
-    desc: '细铁拉丝、锉磨、钻孔——一枚针的「身如细针，必用铁线」。',
+    status: 'ready',
+    preview: 'assets/previews/zhen.jpg',
+    desc: '细铁线 → 拉丝 → 剪断 → 锉尖 → 穿鼻 → 淬火。道次越多越细、但断线风险上升；针鼻与淬火都是硬/韧取舍。',
   },
   {
     id: 'jiegao',
