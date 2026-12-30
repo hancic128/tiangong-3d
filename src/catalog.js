@@ -286,8 +286,9 @@ export const CATALOG = [
     title: '蚕桑',
     chapter: '乃服第二 · 蚕种/养蚕',
     category: 'textile',
-    status: 'planned',
-    desc: '蚕种、浴蚕、饲养、结茧：温度、湿度、桑叶与「七眠」的节律。',
+    status: 'ready',
+    preview: 'assets/previews/cansang.jpg',
+    desc: '蚕种、蚕浴、抱养、结茧：温度窗口、桑叶饱和、龄期与老熟时机；看桑叶怎样变成茧与丝。',
   },
   {
     id: 'huoyao',
