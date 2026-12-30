@@ -160,8 +160,9 @@ export const CATALOG = [
     title: '墨',
     chapter: '丹青第十六',
     category: 'paper',
-    status: 'planned',
-    desc: '取烟 → 和胶 → 杵捣 → 成型 → 晾干。胶多胶少、杵多少，都有讲究。',
+    status: 'ready',
+    preview: 'assets/previews/mo.jpg',
+    desc: '取烟 → 和胶 → 杵捣 → 成型 → 晾干。胶少则脆、胶多则滞；杵数边际递减；晾干同时牵动成品率与晾架周转。',
   },
   {
     id: 'qunie',
