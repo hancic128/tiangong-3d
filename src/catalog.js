@@ -243,4 +243,37 @@ export const CATALOG = [
     preview: 'assets/previews/zhuyu.jpg',
     desc: '采珠、育珠、玉料：珠层厚度决定光泽；辨玉要「刀 + 水」配合——硬度和密度一起看。',
   },
+
+  {
+    id: 'long',
+    title: '砻（脱壳）',
+    chapter: '粹精第四 · 攻稻',
+    category: 'grain',
+    status: 'planned',
+    desc: '木砻、土砻：上下两扇齿磨，把谷壳碾掉。转速太快碎米、太慢脱不净。',
+  },
+  {
+    id: 'liantie',
+    title: '炼铁（生熟铁炉）',
+    chapter: '五金第十四 · 铁',
+    category: 'metal',
+    status: 'planned',
+    desc: '生铁炉与熟铁炉：风、火、矿、炭——从铁矿到生铁，再到炒成熟铁。',
+  },
+  {
+    id: 'zhuanwa',
+    title: '砖瓦',
+    chapter: '陶埏第七',
+    category: 'ceramic',
+    status: 'planned',
+    desc: '和泥、制坯、入窑、烧成：瓦薄砖厚，火候与干燥决定成品率。',
+  },
+  {
+    id: 'che',
+    title: '车（舟车·车）',
+    chapter: '舟车第九 · 车',
+    category: 'ship',
+    status: 'planned',
+    desc: '轮、轴、辐、辕：车子的载重与牵引，滚动摩擦与轮径。',
+  },
 ];
