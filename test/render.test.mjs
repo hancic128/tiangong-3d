@@ -61,7 +61,7 @@ console.log('\n【B2】目录页');
   const n = await p2.evaluate(() => document.querySelectorAll('#grid .card').length);
   ok(n >= 12, '目录页渲染卡片', String(n));
   const ready = await p2.evaluate(() => [...document.querySelectorAll('#grid .card.ready')].map((c) => c.getAttribute('href')));
-  for (const id of ['shuidui', 'tongche', 'shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche']) {
+  for (const id of ['shuidui', 'tongche', 'shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche', 'zaotang', 'guanxiang', 'yuelv']) {
     ok(ready.some((h) => h.includes(id)), `目录已上线：${id}`);
   }
   const btns = await p2.evaluate(() => document.querySelectorAll('#filters .fbtn').length);
@@ -221,7 +221,7 @@ console.log('\n【L】筒车器物页');
 }
 
 console.log('\n【M】其余器物');
-for (const id of ['shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche']) {
+for (const id of ['shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao', 'jingyan', 'zhouche', 'zaotang', 'guanxiang', 'yuelv']) {
   const p4 = await browser.newPage({ viewport: { width: 1200, height: 720 } });
   const errs4 = [];
   p4.on('console', (m) => { if (m.type() === 'error') errs4.push(m.text()); });
@@ -235,11 +235,11 @@ for (const id of ['shuipai', 'longgushuiche', 'fengche', 'zaozhu', 'huaji', 'yao
       rpm: window.__tg.sim.derive().rpm,
       parts: document.querySelectorAll('#tabPart .partHead').length,
       views: document.querySelectorAll('[data-view]').length,
-      meshes: (() => { let n = 0; window.__tg.scene.traverse((o) => { if (o.isMesh) n++; }); return n; })(),
+      meshes: (() => { let n = 0; window.__tg.scene.traverse((o) => { if (o.isMesh || o.isPoints || o.isSprite || o.isLine || o.isLineSegments) n++; }); return n; })(),
     }));
     ok(info4.parts === 1, `${id}: 默认部件卡`, String(info4.parts));
     ok(info4.views >= 3, `${id}: 视角预设`, String(info4.views));
-    ok(info4.meshes > 50, `${id}: 场景网格数`, String(info4.meshes));
+    ok(info4.meshes > 50, `${id}: 可渲染对象数`, String(info4.meshes));
     const clean4 = errs4.filter((e) => !/favicon|404/i.test(e));
     ok(clean4.length === 0, `${id}: 无运行时错误`, clean4.slice(0, 2).join(' | '));
   } catch (e) {

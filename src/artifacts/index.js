@@ -12,8 +12,11 @@ import fengche from './fengche/index.js';
 import yao from './yao/index.js';
 import jingyan from './jingyan/index.js';
 import zhouche from './zhouche/index.js';
+import yuelv from './yuelv/index.js';
+import guanxiang from './guanxiang/index.js';
+import zaotang from './zaotang/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {
