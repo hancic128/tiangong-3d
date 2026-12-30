@@ -153,17 +153,20 @@ export function initUI({ sim, hooks, data }) {
   const tabPlate = $('#tabPlate');
   {
     const wrap = el('div');
+    const img = META.image || {};
+    const hasImg = !!img.src;
     wrap.innerHTML = `
-      <img class="plate" src="${META.image.src}" alt="${META.image.alt || META.image.caption}" />
-      <p class="credit">${META.image.caption}　${META.image.credit}</p>
+      ${hasImg ? `<img class="plate" src="${img.src}" alt="${img.alt || img.caption || ''}" />`
+        : '<div class="blk tech"><div class="lab">原刊本无此图（缺卷）</div><p>' + (img.note || '这两卷宋应星「临梓删去」，原刊本没有插图。') + '</p></div>'}
+      ${hasImg ? `<p class="credit">${img.caption || ''}　${img.credit || ''}</p>
       <div class="blk tech" style="margin-top:16px">
         <div class="lab">读图提示</div>
-        <p>${META.image.note || ''}</p>
+        <p>${img.note || ''}</p>
       </div>
       <div class="blk tech">
         <div class="lab">版权</div>
-        <p>插图为公有领域之 1637 年原刊本木刻，数字化版本由书格（shuge.org）发布，授权 CC BY 4.0。本项目已按要求署名。</p>
-      </div>
+        <p>插图为公有领域之 1637 年原刊本木刻，数字化版本来源见上方署名。本项目已按要求署名。</p>
+      </div>` : ''}
     `;
     tabPlate.appendChild(wrap);
   }
