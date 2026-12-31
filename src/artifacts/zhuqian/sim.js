@@ -307,7 +307,7 @@ export class ZhuQianSim {
       bottleneck = 2;
       statusText = `欠火：炉温 ${tf(c.furnaceT)}°C，低于 ${tf(c.pbFrac * 100)}% 铅青铜所需的 ${tf(c.meltNeedT)}°C（熔点 ${tf(c.meltPoint)}°C + 过热度 ${CONST.heat.superheat}°C）。铜没化开，浇不了。`;
       chainNote = '瓶颈在<b>铸</b>：加炭、加风，或把铅比调高以降低熔点。原文「铜先入化，然后投铅」——火候不到，铅也投不进去。';
-    } else if (c.overFrac > CONST.quality.warnOverFrac) {
+    } else if (c.overFrac > CONST.heat.warnOverFrac) {
       status = 'overfire';
       statusLevel = 'warn';
       bottleneck = 2;
@@ -326,14 +326,20 @@ export class ZhuQianSim {
       statusText = `铜液不够：一罐约 ${tf(c.potKg, 3)} kg（原文「一罐约载铜、铅十斤」），扣掉烧损只剩 ${tf(c.usableKg, 3)} kg，每型要 ${tf(c.metalPerMoldKg, 3)} kg，只够浇 ${tf(c.moldsPossible)} 型；想浇 ${tf(c.moldsReq)} 型，剩下 ${tf(c.moldsReq - c.moldsPossible)} 型是空的。`;
       chainNote = '瓶颈在<b>铸</b>：母钱定每型钱数，铜液定每炉型数，砂箱定批量——原文「只合十余匡」正是被一罐十斤卡住的。';
     } else if (c.sandFactor < CONST.quality.warnSand) {
-      const dryBad = c.dry < c.wet;
-      status = dryBad ? 'sanddry' : 'sandwet';
       statusLevel = 'warn';
       bottleneck = 1;
-      if (dryBad) {
+      if (c.dry < c.wet && c.dry < c.vent) {
+        status = 'sanddry';
         statusText = `型砂太干：含水率 ${tf(c.moisture, 1)}%，印不出钱腔，砂型合格率 ${tf(c.sandFactor * 100, 1)}%，成品率 ${tf(c.yieldRate * 100, 1)}%。`;
-      } else {
+      } else if (c.wet < c.vent) {
+        status = 'sandwet';
         statusText = `型砂太湿：含水率 ${tf(c.moisture, 1)}%，铜液入型后水汽化，气孔损失 ${tf(c.poreLoss * 100, 1)}%，砂型合格率 ${tf(c.sandFactor * 100, 1)}%，成品率 ${tf(c.yieldRate * 100, 1)}%。`;
+      } else {
+        status = c.ventPct < CONST.sand.ventLowEnd ? 'ventlow' : 'venthigh';
+        const why = c.ventPct < CONST.sand.ventLowEnd
+          ? '气体排不出去，钱上起气孔'
+          : '型砂太松，钱腔边缘与文字容易塌';
+        statusText = `透气不当：透气 ${tf(c.ventPct)}%，${why}；砂型合格率 ${tf(c.sandFactor * 100, 1)}%，成品率 ${tf(c.yieldRate * 100, 1)}%。`;
       }
       chainNote = '瓶颈在<b>砂</b>：原文「土、炭末筛令极细，填实匡中」——土与炭末要筛细、要填实，还要干湿得当、透气合宜。';
     } else if (c.pourFactor < CONST.quality.warnPour) {
@@ -348,11 +354,16 @@ export class ZhuQianSim {
         statusText = `浇得太急：充型只有 ${tf(c.fillTime, 1)} s，铜液卷气、冲蚀砂型；卷气损失约 ${tf(c.turbLoss * 100, 0)}%，成品率 ${tf(c.yieldRate * 100, 1)}%。`;
         chainNote = '瓶颈在<b>铸</b>：快也有代价。原文要「洪炉提出熔罐，一人以别钳扶抬罐底相助」，倾得快慢有讲究。';
       }
-    } else if (c.alloyFactor < CONST.quality.warnAlloy) {
-      status = 'offalloy';
+    } else if (c.alloyFactor < CONST.quality.warnAlloy || c.ring < CONST.quality.warnSound) {
+      const wooden = c.ring < CONST.quality.warnSound;
+      status = wooden ? 'wood' : 'offalloy';
       statusLevel = 'warn';
       bottleneck = 0;
-      statusText = `钱质不合：实际铅比 ${tf(c.pbActual * 100, 1)}%，掷地声 ${tf(c.ring * 100, 0)} 分，硬度 ${tf(c.hardness, 0)} HB，合金合格系数 ${tf(c.alloyFactor * 100, 0)}%。`;
+      if (wooden) {
+        statusText = `钱软声木：实际铅比 ${tf(c.pbActual * 100, 1)}%，掷地声只有 ${tf(c.ring * 100, 0)} 分（原文说这类钱「声如木石」），合金合格系数 ${tf(c.alloyFactor * 100, 0)}%。`;
+      } else {
+        statusText = `钱质不合：实际铅比 ${tf(c.pbActual * 100, 1)}%，掷地声 ${tf(c.ring * 100, 0)} 分，硬度 ${tf(c.hardness, 0)} HB，合金合格系数 ${tf(c.alloyFactor * 100, 0)}%。`;
+      }
       chainNote = '瓶颈在<b>母</b>：原文「凡钱高低，以铅多寡分」「若高钱铜九铅一，则掷地作金声矣」——铅少了钱硬难铸，铅多了钱软声木。';
     } else if (c.fileFactor < CONST.quality.warnFile) {
       status = c.burr < c.weightFactor ? 'burr' : 'light';
@@ -403,14 +414,14 @@ export class ZhuQianSim {
       phase,
       phaseName,
       meltNeedT: c.meltNeedT,
-      superheat,
-      overFrac,
-      burnPb,
-      burnCu,
-      pbFrac,
-      alloyFactor,
-      lowFactor,
-      highFactor,
+      superheat: c.superheat,
+      overFrac: c.overFrac,
+      burnPb: c.burnPb,
+      burnCu: c.burnCu,
+      pbFrac: c.pbFrac,
+      alloyFactor: c.alloyFactor,
+      lowFactor: c.lowFactor,
+      highFactor: c.highFactor,
       dry: c.dry,
       wet: c.wet,
       vent: c.vent,
@@ -434,7 +445,9 @@ export class ZhuQianSim {
       filePasses: c.filePasses,
       burr: c.burr,
       weightFactor: c.weightFactor,
+      fileFactor: c.fileFactor,
       heatsPerDay: c.heatsPerDay,
+      meltedFactor: c.meltedFactor,
       combustionOn: c.combustionOn,
       melted: c.melted,
       airFactor: c.airFactor,
