@@ -2,3 +2,6 @@ node_modules/
 test/shots/
 .DS_Store
 *.log
+
+# make-preview 的中间截图（最终产物是同名 .jpg）
+assets/previews/*.png
