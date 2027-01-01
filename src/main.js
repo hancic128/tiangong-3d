@@ -241,15 +241,34 @@ sim.timeScale = parseFloat(speedSel.value);
 
 const btnLeft = $('#btnPanelLeft');
 const btnRight = $('#btnPanelRight');
+const isNarrow = () => window.matchMedia('(max-width: 900px)').matches;
+
+/* 窄屏上两块面板叠在一起会挡住模型，起手先都收起来 */
+if (isNarrow()) {
+  $('#left').classList.add('hidden');
+  $('#right').classList.add('hidden');
+}
+
+/* 窄屏上两侧面板都是底部抽屉，同开互相压住 —— 打开一个就把另一个收起来 */
+function syncPanels() {
+  const leftOpen = !$('#left').classList.contains('hidden');
+  const rightOpen = !$('#right').classList.contains('hidden');
+  btnLeft.setAttribute('aria-pressed', String(leftOpen));
+  btnRight.setAttribute('aria-pressed', String(rightOpen));
+}
 btnLeft.addEventListener('click', () => {
   const p = $('#left');
+  const willOpen = p.classList.contains('hidden');
   p.classList.toggle('hidden');
-  btnLeft.setAttribute('aria-pressed', String(!p.classList.contains('hidden')));
+  if (willOpen && isNarrow()) $('#right').classList.add('hidden');
+  syncPanels();
 });
 btnRight.addEventListener('click', () => {
   const p = $('#right');
+  const willOpen = p.classList.contains('hidden');
   p.classList.toggle('hidden');
-  btnRight.setAttribute('aria-pressed', String(!p.classList.contains('hidden')));
+  if (willOpen && isNarrow()) $('#left').classList.add('hidden');
+  syncPanels();
 });
 
 const btnLabels = $('#btnLabels');

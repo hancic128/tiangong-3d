@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>天工开物 · 3D 工坊</title>
 <meta name="description" content="《天工开物》3D 交互教具系列：把 1637 年的工艺百科做成可剖切、可调参、可对答案的网页教具。" />
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
@@ -18,16 +18,39 @@
 
 <header class="top">
   <div class="brand">
-    <img class="logo" src="assets/logo.svg" width="44" height="44" alt="天工开物 3D 工坊标志" />
+    <span class="logo" title="天工开物 · 3D 工坊">
+      <svg class="logoSvg" viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="天工开物 3D 工坊标志">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8c37d" />
+            <stop offset="1" stop-color="#b98f45" />
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#1b1814" />
+        <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="none" stroke="url(#lg)" stroke-width="1.4" opacity=".5" />
+        <g class="wheel">
+          <circle cx="32" cy="32" r="19.5" fill="none" stroke="url(#lg)" stroke-width="4" />
+          <g stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round">
+            <line x1="32" y1="14.5" x2="32" y2="49.5" />
+            <line x1="14.5" y1="32" x2="49.5" y2="32" />
+            <line x1="19.5" y1="19.5" x2="44.5" y2="44.5" />
+            <line x1="44.5" y1="19.5" x2="19.5" y2="44.5" />
+          </g>
+          <circle cx="32" cy="12.5" r="2.4" fill="#c9523c" />
+        </g>
+        <circle cx="32" cy="32" r="6.4" fill="#1b1814" stroke="url(#lg)" stroke-width="2.6" />
+        <circle cx="32" cy="32" r="2.8" fill="#c9523c" />
+      </svg>
+    </span>
     <div class="titles">
       <h1>天工开物 · 3D 工坊</h1>
       <p>明崇祯十年（1637）涂本 · 宋应星 · 古工艺交互教具系列</p>
     </div>
   </div>
   <div class="stats">
-    <span class="stat"><b id="nReady">0</b> 已上线</span>
-    <span class="stat"><b id="nPlanned">0</b> 规划中</span>
-    <a class="src" href="https://github.com/hancic128/tiangong-3d" target="_blank" rel="noopener">源码</a>
+    <a class="src" id="btnSource" href="https://github.com/hancic128/tiangong-3d" target="_blank" rel="noopener" title="在 GitHub 上查看源码">
+      GitHub<span class="ghStars" id="ghStars"></span>
+    </a>
     <a class="src" href="https://github.com/hancic128/tiangong-3d/issues/new?title=%5B%E5%8F%8D%E9%A6%88%5D%20" target="_blank" rel="noopener">反馈</a>
   </div>
 </header>

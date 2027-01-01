@@ -10,6 +10,7 @@
 }
 
 * { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; }
 
 html, body { margin: 0; padding: 0; }
 
@@ -33,7 +34,27 @@ body {
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 14px; }
-.brand .logo { width: 44px; height: 44px; display: block; }
+
+/* ---------- 标志：水轮常转，悬停暂停 ---------- */
+
+.brand .logo {
+  width: 44px; height: 44px; flex: none; display: block;
+  text-decoration: none; border-radius: 12px;
+}
+a.brand .logo { transition: transform .2s ease; }
+a.brand .logo:hover { transform: scale(1.07); }
+a.brand .logo:active { transform: scale(.97); }
+.brand .logoSvg { display: block; width: 100%; height: 100%; }
+.brand .logoSvg .wheel {
+  transform-origin: 32px 32px;
+  animation: wheelSpin 7s linear infinite;
+}
+.brand .logo:hover .logoSvg .wheel,
+.brand .logo:focus-visible .logoSvg .wheel { animation-play-state: paused; }
+@keyframes wheelSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .brand .logoSvg .wheel { animation: none; }
+}
 .seal {
   display: grid; place-items: center;
   width: 44px; height: 44px; flex: none;
@@ -46,14 +67,18 @@ body {
 .titles h1 { margin: 0; font-size: 22px; letter-spacing: 4px; font-weight: 600; }
 .titles p { margin: 4px 0 0; font-size: 12px; color: var(--paper-dim); letter-spacing: .5px; }
 
-.stats { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: var(--paper-dim); }
+.stats { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--paper-dim); }
 .stats b { color: var(--gold); font-size: 16px; margin-right: 3px; font-variant-numeric: tabular-nums; }
 .src {
   color: var(--paper-dim); text-decoration: none; letter-spacing: 1px;
-  border: 1px solid var(--line); border-radius: 3px; padding: 5px 11px;
+  border: 1px solid var(--line); border-radius: 3px; padding: 6px 12px;
   transition: all .16s;
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 34px;
 }
 .src:hover { color: var(--paper); border-color: var(--gold-dim); }
+.ghStar { color: var(--gold); font-size: 12px; }
+.ghStars { color: var(--gold); font-variant-numeric: tabular-nums; }
 
 /* ---------- 主体 ---------- */
 
@@ -138,11 +163,48 @@ footer .dim { color: rgba(216, 204, 180, .42); }
 
 /* ---------- 窄屏 ---------- */
 
-@media (max-width: 700px) {
-  .top { padding: 20px 18px 14px; }
-  main { padding: 16px 18px 40px; }
-  footer { padding: 16px 18px 26px; }
+@media (max-width: 760px) {
+  .top {
+    padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .brand { gap: 11px; flex: 1 1 auto; min-width: 0; }
+  .brand .logo { width: 40px; height: 40px; }
+  .titles { min-width: 0; }
   .titles h1 { font-size: 18px; letter-spacing: 2px; }
   .titles p { display: none; }
-  .grid { grid-template-columns: 1fr; }
+
+  /* 操作区单独一行，横向可滑动，不换行堆叠 */
+  .stats {
+    order: 3; width: 100%; gap: 8px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding-bottom: 2px;
+  }
+  .stats::-webkit-scrollbar { display: none; }
+  .src { flex: none; padding: 8px 13px; min-height: 38px; font-size: 12px; }
+
+  main { padding: 14px 16px calc(44px + env(safe-area-inset-bottom)); }
+  footer { padding: 16px 16px calc(28px + env(safe-area-inset-bottom)); font-size: 11px; }
+
+  /* 分类横滑，一屏能看到更多 */
+  .filters {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin: 0 -16px 16px; padding: 0 16px 4px;
+    scroll-snap-type: x proximity;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .fbtn { flex: none; scroll-snap-align: start; padding: 8px 13px; min-height: 38px; }
+
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .body { padding: 13px 14px 15px; }
+  .body h3 { font-size: 17px; }
+  .body p { font-size: 12.5px; line-height: 1.75; }
+  .go { margin-top: 10px; display: inline-block; min-height: 22px; }
+}
+
+@media (max-width: 380px) {
+  .titles h1 { font-size: 16px; letter-spacing: 1px; }
+  .brand .logo { width: 36px; height: 36px; }
 }

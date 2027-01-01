@@ -62,8 +62,16 @@ function renderGrid() {
   for (const c of list) grid.appendChild(card(c));
 }
 
-document.getElementById('nReady').textContent = CATALOG.filter((c) => c.status === 'ready').length;
-document.getElementById('nPlanned').textContent = CATALOG.filter((c) => c.status === 'planned').length;
+/* GitHub 星数：拉不到就保持「GitHub」不带数字，不给页面添堵 */
+const starEl = document.getElementById('ghStars');
+if (starEl) {
+  fetch('https://api.github.com/repos/hancic128/tiangong-3d', { headers: { Accept: 'application/vnd.github+json' } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (d && typeof d.stargazers_count === 'number') starEl.textContent = ` ★ ${d.stargazers_count}`;
+    })
+    .catch(() => {});
+}
 
 renderFilters();
 renderGrid();
