@@ -38,7 +38,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: 安装 Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright-core install --with-deps chromium
       - name: 渲染测试
         run: node test/render.test.mjs
       - name: 上传截图
