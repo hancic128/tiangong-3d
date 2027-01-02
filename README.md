@@ -1,77 +1,194 @@
-# 天工开物 · 3D 交互教具系列
+<div align="center">
 
-> 把《天工开物》里的工艺，做成能剖切、能调参、能对答案的交互教具。
-> 每件器物 = 一个模块；外壳、证据等级体系、测试流水线共用。
-> **线上：<https://tg.hancic.site/>** ｜ 目录页（分类 + 预览）｜ 已上线 **24 件**：水碓、筒车、水排、龙骨水车、造竹纸、花机、风车（扬谷）、窑（陶埏）、井盐、舟车（漕舫）、造白糖、《观象》缺卷、《乐律》缺卷、墨、曲糵、燔石、冶铸、治丝、锤锻、海盐、膏液（榨油）、彰施（染色）、珠玉、佳兵（弓弩）
+# 天工开物 · 3D 工坊
 
-**页面结构**：`index.html` = 目录页（分类筛选 + 预览卡片）→ 点卡片进入 `viewer.html?a=<id>`（3D 器物页）。
-新增器物时在 `src/catalog.js` 加一条目录项，在 `src/artifacts/index.js` 登记模块。
-反馈入口：目录页页头/页脚 + 器物页顶栏（GitHub Issue 预填 / 邮件）。
+**把 1637 年的《天工开物》，做成能剖切、能调参、能对答案的 3D 交互教具。**
 
-[![线上截图](docs/live.png)](https://tg.hancic.site/)
+[![演示](docs/demo.gif)](https://github.com/hancic128/tiangong-3d)
 
-源码：<https://github.com/hancic128/tiangong-3d>
+[![license](https://img.shields.io/badge/license-MIT-c9523c.svg)](LICENSE)
+[![CI](https://github.com/hancic128/tiangong-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/hancic128/tiangong-3d/actions/workflows/ci.yml)
+[![three](https://img.shields.io/badge/three.js-r188-000000.svg)](https://threejs.org/)
+[![no build](https://img.shields.io/badge/build-none%20required-7fa87f.svg)](package.json)
+[![stars](https://img.shields.io/github/stars/hancic128/tiangong-3d?style=social)](https://github.com/hancic128/tiangong-3d)
+[![PRs](https://img.shields.io/badge/PRs-welcome-7fa87f.svg)](CONTRIBUTING.md)
 
-系列结构：
+[在线试玩](https://tg.hancic.site/) · [目录页](https://tg.hancic.site/) · [Issue 反馈](https://github.com/hancic128/tiangong-3d/issues/new) · [中文文档](#中文文档)
 
-```
-src/
-├── main.js                  入口：从注册表取器物
-├── ui.js                    共享外壳（参数 / 读数 / 原文 / 插图 / 史料 / 思考题）
-├── engine/evidence.js       共享证据等级字典（A–E）
-└── artifacts/
-    ├── index.js             ★ 注册表：加一件 = 登记一行
-    ├── shuidui/             ← 第一件：水碓
-    │   ├── index.js         器物契约
-    │   ├── data.js          原文、部件、参数、题目、史料
-    │   ├── sim.js           仿真（纯逻辑，Node 可跑）
-    │   └── build.js         three.js 场景
-    └── <下一件>/ ...        ← template/ 复制改名即可
-```
-
-新增一件器物：`cp -r template src/artifacts/<id>`，填 `data.js` + 改 `sim.js` / `build.js`，
-在 `src/artifacts/index.js` 登记一行，然后 `?a=<id>` 即可访问。详见 [template/README.md](template/README.md) 与 [ROADMAP.md](ROADMAP.md)。
+</div>
 
 ---
 
-## 一、这是什么
+## 目录
 
-一个浏览器里的实时 3D 教具，把明崇祯十年《天工开物》所载的**水碓**复原成可操作、可剖切、可调参的机构模型，
-并把宋应星的原文、现代研究文献、实物测绘数据与地方志实绩逐项挂到模型上。
-
-三条设计红线：
-
-1. **凡数字必标来源。** 每一个尺寸、转速、产量都要能说清出自哪里，分五级（A 一手文献 / B 实物同期 / C 今人研究 / D 地方志 / E 本项目复原）。
-   非史料原载的量，界面上标注「复原值」。
-2. **3D 只做 3D 才能做的事。** 阅读、释义、答题全部走 2D DOM；3D 只负责**剖切**、**参数因果**、**物料链**三件事。
-3. **不用 AI 生成文物图像。** 插图用书格（shuge.org）数字化涂本，CC BY 4.0，已署名。
+- [这是什么](#这是什么)
+- [快速开始](#快速开始)
+- [已上线的 44 件器物](#已上线的-44-件器物)
+- [怎么玩](#怎么玩)
+- [这个项目的三条设计红线](#这个项目的三条设计红线)
+- [一个例子：水碓是怎么算出来的](#一个例子水碓是怎么算出来的)
+- [项目结构](#项目结构)
+- [新增一件器物](#新增一件器物)
+- [测试](#测试)
+- [部署](#部署)
+- [授权与署名](#授权与署名)
+- [已知局限（诚实清单）](#已知局限诚实清单)
+- [路线图](#路线图)
+- [参与贡献](#参与贡献)
+- [引用](#引用)
 
 ---
 
-## 二、跑起来
+## 这是什么
+
+明崇祯十年（1637），宋应星写下《天工开物》。三百多年后，它的插图我们能看，
+文字我们能读，但**当时的机器长什么样、怎么转、为什么这么设计，已经没法直接看见了**。
+
+这个项目把《天工开物》里的工艺一件件复原成**浏览器里的实时 3D 机构模型**：
+
+- 能**剖切**——沿纵剖面把机器切开，看齿轮怎么咬合、水怎么走；
+- 能**调参**——流量、温度、含水率、配比……滑杆一动，机器立刻变；
+- 能**对答案**——每个数字都标了出处，分五级证据等级（A 一手文献 / B 实物 / C 今人研究 / D 地方志 / E 本项目复原）。
+
+**44 件器物，覆盖《天工开物》十八卷里的水利、粮食、纺织、陶埏、五金、杀青、作咸、舟车、燔石、曲糵、膏液、佳兵、珠玉，以及两卷「临梓删去」的缺卷。**
+
+不装任何东西、不跑构建、不用后端：克隆下来 `npm run serve`，浏览器打开就行。
+
+---
+
+## 快速开始
 
 ```bash
-npm install          # 只装 three 与 playwright-core（测试用）
-npm run serve        # http://127.0.0.1:8123
+git clone https://github.com/hancic128/tiangong-3d.git
+cd tiangong-3d
+
+npm install     # 只装 three 与 playwright-core（后者仅测试用）
+npm run serve   # → http://127.0.0.1:8123
 ```
 
-无需构建步骤。`three` 已 vendor 到 `vendor/`，离线可跑。
-（若直接用 `file://` 打开会因 ES Module 的 CORS 限制失败，请用上面的静态服务器。）
+> 没有构建步骤。`three` 已经 vendor 到 `vendor/`，**离线也能跑**。
+> （直接用 `file://` 打开会因为 ES Module 的 CORS 限制失败，请用上面的静态服务器。）
 
-### 测试
+需要 Node 18+。任何静态服务器都可以，例如：
 
 ```bash
-npm test                  # 仿真自检（纯 Node，8 组断言）
-node test/render.test.mjs # 无头 Chromium 渲染冒烟测试 + 自动截图
+python3 -m http.server 8123      # 或 npx serve . / php -S 127.0.0.1:8123
 ```
 
-`test/shots/` 下会生成 overview / wheel / cam / pestle / section 五张截图。
+### 目录
+
+- `index.html` —— 目录页（分类筛选 + 预览卡片）
+- `viewer.html?a=<id>` —— 3D 器物页（`id` 见下表）
 
 ---
 
-## 三、机构模型
+## 已上线的 44 件器物
 
-### 3.1 几何反推（全部自洽）
+| # | 器物 | 卷 | 教具里最值得看的一件事 |
+|---|---|---|---|
+| 01 | [水碓](https://tg.hancic.site/viewer.html?a=shuidui) | 粹精第四 · 攻稻 | 拨板作凸轮，四组各落后 22.5°，16 个接合窗口铺满整圈 |
+| 02 | [筒车](https://tg.hancic.site/viewer.html?a=tongche) | 乃粒第一 · 水利 | 「装填时间」：轮转太快反而装不满 |
+| 03 | [水排](https://tg.hancic.site/viewer.html?a=shuipai) | 五金第十四 · 铁 | 水轮 → 凸轮 → 木扇风箱 → 炉温，风量决定炉温 |
+| 04 | [龙骨水车](https://tg.hancic.site/viewer.html?a=longgushuiche) | 乃粒第一 · 水利 | 链式提水，充水系数与打滑的非单调 |
+| 05 | [造竹纸](https://tg.hancic.site/viewer.html?a=zaozhu) | 杀青第十三 | 漂塘 → 煮楻 → 抄纸 → 压榨 → 焙干，成浆率随时长非单调 |
+| 06 | [花机](https://tg.hancic.site/viewer.html?a=huaji) | 乃服第二 | 花本 = 0/1 矩阵程序，换花本即换图案 |
+| 07 | [风车（扬谷）](https://tg.hancic.site/viewer.html?a=fengche) | 粹精第四 · 攻稻 | 有效分离率是驼峰：风小分不净、风大损谷 |
+| 08 | [窑（陶埏）](https://tg.hancic.site/viewer.html?a=yao) | 陶埏第七 | 温度窗口非单调，燃料 × 风量 |
+| 09 | [井盐](https://tg.hancic.site/viewer.html?a=jingyan) | 作咸第五 | 深井双重代价：进尺递减 + 提卤功率上升 |
+| 10 | [舟车（漕舫）](https://tg.hancic.site/viewer.html?a=zhouche) | 舟车第九 | 浮力、吃水、超载；阻力 ∝ v²、功率 ∝ v³ |
+| 11 | [造白糖](https://tg.hancic.site/viewer.html?a=zaotang) | 甘嗜第六 | 火候窗口：过则焦、不及则稀；黄泥水是独立分岔 |
+| 12 | [《观象》缺卷](https://tg.hancic.site/viewer.html?a=guanxiang) | 序言 · 临梓删去 | 岁差 50.29″/年、二十八宿；原刊本无图，现代重建 C/E 级 |
+| 13 | [《乐律》缺卷](https://tg.hancic.site/viewer.html?a=yuelv) | 序言 · 临梓删去 | 十二律管、三分损益、音分偏差 23.46，可选 Web Audio 发声 |
+| 14 | [墨](https://tg.hancic.site/viewer.html?a=mo) | 丹青第十六 | 胶比 18% 最佳；杵数边际递减；晾架是瓶颈 |
+| 15 | [曲糵](https://tg.hancic.site/viewer.html?a=qunie) | 曲糵第十七 | 温度窗口 30 °C 峰、40 °C 起烧曲 |
+| 16 | [燔石（石灰窑）](https://tg.hancic.site/viewer.html?a=fanshi) | 燔石第十一 | CaCO₃ → CaO + CO₂ 质量守恒，燃料 × 风量 |
+| 17 | [冶铸（铸钟）](https://tg.hancic.site/viewer.html?a=yezhu) | 冶铸第八 | 铜锡配比、炉温窗口、范含水 / 浇速 / 冷却非单调 |
+| 18 | [治丝](https://tg.hancic.site/viewer.html?a=zhisi) | 乃服第二 · 治丝 | 投茧数 → 旦数 / 日产量；转速-断头率 U 形 |
+| 19 | [锤锻](https://tg.hancic.site/viewer.html?a=chuiduan) | 锤锻第十 | ½mv² 蓄能；锤次边际递减；淬火 / 退火硬韧取舍 |
+| 20 | [海盐](https://tg.hancic.site/viewer.html?a=haiyan) | 作咸第五 | 卤水浓度 → 耗柴；日晒省柴但受天气限制 |
+| 21 | [膏液（榨油）](https://tg.hancic.site/viewer.html?a=gaoye) | 膏液第十二 | 楔子力学：小力换大压、功守恒；压力收益递减 |
+| 22 | [彰施（染色）](https://tg.hancic.site/viewer.html?a=zhangshi) | 彰施第三 | 蓝草沤靛 → 浸染 → 媒染 → 氧化；浸染次数收益递减 |
+| 23 | [珠玉](https://tg.hancic.site/viewer.html?a=zhuyu) | 珠玉第十八 | 年数-珠径/珠层/光泽递减、风险不递减；薄膜干涉 |
+| 24 | [佳兵（弓弩）](https://tg.hancic.site/viewer.html?a=jiabing) | 佳兵第十五 | ½kx² 蓄能；箭重-阻力最优；火药配比支线 |
+| 25 | [砖瓦](https://tg.hancic.site/viewer.html?a=zhuanwa) | 陶埏第七 | 含水率 / 窑温双窗口；瓦薄更怕温度不匀 |
+| 26 | [砻（脱壳）](https://tg.hancic.site/viewer.html?a=long) | 粹精第四 · 攻稻 | 只脱壳不去膜；木砻 / 土砻权衡 |
+| 27 | [车](https://tg.hancic.site/viewer.html?a=che) | 舟车第九 · 车 | 滚阻 / 轴摩擦 / 坡阻；大轮省力但重心高 |
+| 28 | [炼铁（生熟铁炉）](https://tg.hancic.site/viewer.html?a=liantie) | 五金第十四 · 铁 | 炉温 = 燃料 × 风量；矿炭比平台；炒炼时间窗口 |
+| 29 | [饴饧（麦芽糖）](https://tg.hancic.site/viewer.html?a=yixi) | 甘嗜第六 · 饴饧 | 酶量递减；糖化温 / 时双窗口 |
+| 30 | [蚕桑](https://tg.hancic.site/viewer.html?a=cansang) | 乃服第二 · 蚕种 | 温度窗口；桑叶饱和；老熟 / 过老不可逆 |
+| 31 | [火药](https://tg.hancic.site/viewer.html?a=huoyao) | 佳兵第十五 · 火药料 | 硝石提纯递减；配比木桶效应；细度 / 受潮影响燃速 |
+| 32 | [朱（朱砂）](https://tg.hancic.site/viewer.html?a=zhu) | 丹青第十六 · 朱 | Stokes 水飞分级；研磨-纯度非单调；银朱支线 |
+| 33 | [池盐](https://tg.hancic.site/viewer.html?a=chiyan) | 作咸第五 · 池盐 | 天然盐湖卤水 → 畦陇日晒；面积 / 日照 / 风决定蒸发 |
+| 34 | [桔槔](https://tg.hancic.site/viewer.html?a=jiegao) | 乃粒第一 · 水利 | 杠杆 + 配重：省力不省功，日灌田 3.9 亩 |
+| 35 | [造皮纸](https://tg.hancic.site/viewer.html?a=zaozhipi) | 杀青第十三 · 造皮纸 | 纤维长 → 拉力；打浆窗口；与竹纸对照 |
+| 36 | [针](https://tg.hancic.site/viewer.html?a=zhen) | 锤锻第十 · 针 | 拉丝递减与断线风险；针鼻合格率；淬火硬韧取舍 |
+| 37 | [海舟](https://tg.hancic.site/viewer.html?a=haizhou) | 舟车第九 · 海舟 | 隔舱 / 压舱稳性；帆-风-速度三次方 |
+| 38 | [铸钱](https://tg.hancic.site/viewer.html?a=zhuqian) | 冶铸第八 · 钱 | 五个「不是越多越好」；母钱-铜液-砂箱互相咬住 |
+| 39 | [煤炭](https://tg.hancic.site/viewer.html?a=meitan) | 燔石第十一 · 煤炭 | 四环相乘；临界井深；通风窗口 |
+| 40 | [银](https://tg.hancic.site/viewer.html?a=yin) | 五金第十四 · 银 | 灰吹法；成色与产量对吹炼时间非单调 |
+| 41 | [矾](https://tg.hancic.site/viewer.html?a=fan) | 燔石第十一 · 矾石 | 白矾也是「燔石而成」：煅烧 → 浸解 → 煎炼 → 结晶分品 |
+| 42 | [红花](https://tg.hancic.site/viewer.html?a=honghua) | 彰施第三 · 红花 | 「黄汁净尽，而真红乃现也」：淘洗与绞挤都有最优点 |
+| 43 | [石碾](https://tg.hancic.site/viewer.html?a=shinian) | 粹精第四 · 攻稻 | 「必极燥之谷，稍润则碎断」：含水率双侧驼峰 |
+| 44 | [铜](https://tg.hancic.site/viewer.html?a=tong) | 五金第十四 · 铜 | 高低二孔分质；倭铅每见烈火必耗四分之一 |
+
+> 每一件都有：**原文引证** · **可调参数** · **实时读数** · **思考题**（可当场验证）· **史料对照** · **部件热点**。
+> 44 件已全部上线（原计划里最后 4 件——矾、红花、石碾、铜——已补齐）。想提名下一件？看 [ROADMAP.md](ROADMAP.md)。
+
+---
+
+## 怎么玩
+
+| 操作 | 说明 |
+|---|---|
+| 拖拽 / 滚轮 / 右键平移 | 轨道相机 |
+| `1`–`5`（或顶栏按钮） | 视角预设：全景 / 机构细部 / 剖视……每件器物不同 |
+| `空格` | 播放 / 暂停 |
+| `C` | 剖切开关 |
+| `L` | 标记显隐 |
+| 点击金色标记 | 打开该部件的原文、依据与模型说明 |
+| 底部「剖切」+ 滑块 | 沿纵剖面切开（只剖机器，水与岸不剖） |
+| 底部倍速 | 0.1× / 0.25× / 0.5× / 1× |
+| 右侧「思考」页 | 先预测，再点开答案对照——题目都能在教具里当场验证 |
+
+每件器物的**传送链**会把物料一步步点亮，瓶颈环节用朱砂色标出来：这一格的瓶颈，可能是下一件器物的入口。
+
+---
+
+## 这个项目的三条设计红线
+
+### 一、凡数字必标来源
+
+每一个尺寸、转速、产量都要能说清出自哪里，分五级：
+
+| 级 | 含义 | 例子 |
+|---|---|---|
+| **A** | 一手文献 | 宋本原载的「昼夜不息，百亩无忧」 |
+| **B** | 实物 / 同期 | 实地测绘的柱础尺寸 |
+| **C** | 今人研究 | 《中国科学技术史·机械卷》的复原 |
+| **D** | 统计 / 地方志 | 《龙胜县志》的「日夜加工稻谷 40–80 斤」 |
+| **E** | 本项目复原 | 本项目推算的轮径、轴高、转速 |
+
+界面上标 E 的复原值会写明「复原值」。**这是这个项目最重要的纪律**：复原值不是史料。
+
+### 二、3D 只做 3D 才能做的事
+
+阅读、释义、答题全部走 2D DOM；3D 只负责三件事：
+
+1. **剖切**——只有三维才能看见内部的咬合与流路；
+2. **参数因果**——拖一根滑杆，机构当场改变形状与速度；
+3. **物料链**——粉变成浆、浆变成纸，看得见中间在哪一环卡住。
+
+### 三、不用 AI 生成文物图像
+
+插图只用公有领域的原刊本木刻（明崇祯十年涂绍煃刊本），数字化自
+[书格 shuge.org](https://www.shuge.org/ebook/tian-gong-kai-wu/)，授权 **CC BY 4.0**，已在每个页面署名。
+**不生成、不修图、不美化**——一旦被质疑造假，口碑归零。
+
+---
+
+## 一个例子：水碓是怎么算出来的
+
+这是全系列的第一件，也是「数字自洽」最好的示范。
 
 | 量 | 值 | 来源 |
 |---|---|---|
@@ -80,185 +197,182 @@ node test/render.test.mjs # 无头 Chromium 渲染冒烟测试 + 自动截图
 | 拨板转至最低点时的高度 | 1.55 − 0.58 = **0.97 m** | 推得 |
 | 碓杆尾端台面静止高度 | 0.97 + 0.225 = **1.195 m** | 推得 |
 | 尾端受力臂 / 头端受力臂 | 0.80 m / 2.20 m | C（复原值） |
-| 拨板压下行程 | 0.225 m | C/E |
 | 石杵抬升高度 | 0.225 × 2.2/0.8 = **0.6188 m** | 推得 |
 | 自由落体时间 | √(2h/g) = **0.355 s** | 推得 |
 | 单次冲击能 | 45 kg × 9.81 × 0.6188 = **273 J** | E |
-| 石臼口高度 | 1.195 − 0.745 = **0.45 m** | 推得 |
 
 **关键约束**：石杵在最低点时杵底恰好落在臼口；拨板转到最低点时恰好把尾端台面压到 0.225 m。
 画面里看到的每一个位置，都由这张表推出来，不是摆出来的。
 
-### 3.2 拨板作凸轮：相位是这台机器的定时器
+《中国科学技术史·机械卷》记：「四组拨板在装置时，要使每组之前一组落后 22.5 度。」
+本教具据此推出：**4 组 × 每组 4 块 = 16 块拨板，沿圆周每 22.5° 一块**，单块接合角取 22.5°，
+16 个接合窗口恰好铺满整圈——这正是这台机器能连续运转的前提。
 
-《中国科学技术史·机械卷》第五节记：
-
-> 水碓长轴上的拨板是起凸轮作用的机件……现在见到的传统水碓，拨板多为四组，带动四副碓，每组也是四个拨板。
-> 各组拨板在圆轴上的安置有一定的方位要求。如四组拨板在装置时，要使每组之前一组落后 22.5 度，
-> 这样在圆周上彼此错开，力量可得到较均匀的分布。
-
-推论并已在本教具中实现：
-
-- 4 组 × 每组 4 块 = **16 块拨板**，沿圆周每 **22.5°** 一块，全周均布；
-- 单块拨板接合角取 22.5°，使 16 个接合窗口恰好铺满整圈，负荷最均匀；
-- 每转舂击 **16 次**（4 副碓 × 每副 4 次）。
-
-「四组各落后 22.5°」不是装饰，是这台机器能连续运转的前提。
-
-### 3.3 功率配平：宋应星那句「设臼多寡不一」的机械含义
-
-| 参量 | 含义 |
-|---|---|
-| `τ_max = ρQvR` | 射流动量流率给出的**最大**转矩。低于拨板压杵所需，轮子推不动。 |
-| `τ_peak = m·g·(L头/L尾)·r_cam` | 拨板压住一杵所需的峰值负载转矩。 |
-| `τ_avg = n_cams·W/(2π)` | 平均负载转矩，`W = mgh` 为抬起一杵的功。 |
-| `duty = n_cams·22.5°/360°` | 接合占空比。 |
-| `τ_water = min(P/max(ω,ε), τ_max)` | 水轮转矩：低速受动量上限约束，高速受功率上限约束。 |
-
-由此得到本教具最重要的教学结论：
+而功率配平给出全系列最重要的一条工程结论：
 
 > **水少就少设臼。** 减少碓数 → 拨板总数减少 → 平均负载转矩下降 → 同样大小的水也能带动。
-> 这正是《天工开物》「值流水少而地窄者，或两三臼；流水洪而地室宽者，即并列十臼无忧也」的工程含义。
-
-### 3.4 产量的矛盾——留给学生的题
-
-- 本模型的理论日产可达**数十吨**量级（能量上完全够）。
-- 《龙胜县志》记「水碓日夜加工稻谷约 40～80 斤」（20～40 kg）。
-- 差 100 倍以上。
-
-差距不在能量，在**「砻—扇—筛—回砻」的人工链条**与实际水量。
-教具用「每次舂击脱壳量」滑杆把这条链显式化，让学生自己把它调回地方志的数字。
+> 这正是《天工开物》「值流水少而地窄者，或两三臼；流水洪而地室宽者，即并列十臼无忧也」的机械含义。
 
 ---
 
-## 四、目录
+## 项目结构
 
 ```
 tiangong-3d/
 ├── index.html                 目录页（分类 + 预览）
-├── viewer.html                3D 器物页（原 index.html）
-├── catalog.css                目录页样式
-├── styles.css                 器物页样式
-├── vendor/                    three.js r188（three.module.js / three.core.js / OrbitControls.js）
+├── viewer.html                3D 器物页
+├── catalog.css / styles.css   目录页 / 器物页样式
+├── vendor/                    three.js r188（离线可跑）
 ├── src/
+│   ├── main.js                入口：渲染器、场景、相机、交互、主循环
+│   ├── ui.js                  共享外壳（参数 / 读数 / 原文 / 插图 / 史料 / 思考题）
+│   ├── widgets.js             自定义控件（下拉 / 开关 / 滑块填充）
 │   ├── catalog.js             目录数据（分类 / 预览 / 规划项）
 │   ├── catalog-page.js        目录页渲染
-│   ├── data.js                ★ 数据层：原文、部件、证据等级、参数、思考题、史料
-│   ├── sim.js                 仿真引擎（纯逻辑，可 Node 直跑）
-│   ├── build.js               三维场景构建
-│   ├── ui.js                  界面层
-│   └── main.js                入口
-├── assets/
-│   ├── logo.svg / logo-lockup.svg  ★ 标志
-│   ├── favicon.ico / favicon-*.png 站点图标
-│   ├── previews/shuidui.jpg   目录预览图
-│   └── shuidui-tiangong.png   涂本水碓图（书格 CC BY 4.0）
-├── docs/
-│   ├── hero.png               主视觉
-│   ├── 水碓-学案.md             课堂学案（含预测题与答案）
-│   └── 水碓-录屏脚本.md         90 秒短视频脚本
+│   ├── engine/
+│   │   ├── evidence.js        共享证据等级字典（A–E）
+│   │   └── three-kit.js       共享贴图与几何辅助
+│   └── artifacts/
+│       ├── index.js           ★ 注册表：加一件 = 登记一行
+│       ├── shuidui/           ← 第一件：水碓
+│       │   ├── index.js       器物契约
+│       │   ├── data.js        原文、部件、参数、题目、史料
+│       │   ├── sim.js         仿真（纯逻辑，Node 可跑）
+│       │   └── build.js       three.js 场景
+│       └── <下一件>/ ...      ← template/ 复制改名即可
+├── assets/                    标志、图标、预览图、涂本插图
+├── docs/                      学案、录屏脚本、贡献指南
 ├── template/                  新增器物的骨架与契约
-├── scripts/deploy-static.sh   同步到 hancic-nginx 静态目录
-├── test/
-│   ├── sim.test.mjs           仿真自检
-│   ├── render.test.mjs        无头渲染冒烟测试
-│   └── shots/                 自动截图（不入库）
-├── tools/serve.mjs            静态服务器
+├── test/                      仿真自检 + 渲染冒烟测试
+├── tools/                     静态服务器、预览图生成、浏览器探测
 ├── ROADMAP.md                 系列路线图
 └── LICENSE                    MIT（插图属书格 CC BY 4.0，另注）
 ```
 
-### 数据 schema（下一件直接照抄）
-
-`src/data.js` 导出：
-
-- `EVIDENCE` —— 五级证据等级字典（`key / label / short / color`）
-- `META` —— 书目信息、插图与署名、免责说明
-- `PASSAGE[]` —— 原文分句：`{id, sec, text, note, ev}`
-- `PARTS[]` —— 部件：`{id, name, alias, group, ev, basis, role, tech, highlight}`
-- `CONST` —— 机构与物理常量，每项带 `ev`
-- `PARAM_DEFS[]` —— 可调参数：`{id, name, unit, min, max, step, def, hint, discrete?, derived?}`
-- `QUESTIONS[]` —— 预测题：`{id, q, a, why}`
-- `HISTORICAL[]` / `SOURCES[]` —— 史料对照与引用文献
-
-**新增一件器物时**：`cp -r template src/artifacts/<id>`，改 `data.js` / `sim.js` / `build.js`，
-并在 `src/artifacts/index.js` 登记一行。界面外壳与证据等级体系完全复用。
+**架构特点**：外壳、证据等级体系、测试流水线全部共用。
+加一件器物 = 实现 4 个文件 + 1 份自检，界面与样式一行都不用动。
 
 ---
 
-## 五、交互
-
-访问 `/?` 进目录页，访问 `/viewer.html?a=shuidui` 进 3D 器物页；旧链接 `/?a=shuidui` 会自动跳转。
-
-| 操作 | 说明 |
-|---|---|
-| 拖拽 / 滚轮 / 右键平移 | 轨道相机 |
-| `1`–`5` | 视角预设：全景 / 水轮 / 拨板 / 碓与臼 / 剖视 |
-| `空格` | 播放 / 暂停 |
-| `C` | 剖切开关 |
-| `L` | 标记显隐 |
-| 点击金色标记 | 打开该部件的原文、依据与模型说明 |
-| 底部「剖切」+ 滑块 | 沿机器纵剖面切开（只剖机器，水与岸不剖） |
-| 顶部「屋顶」 | 显隐碓棚顶，便于观察机构 |
-
----
-
-## 六、迁移说明（WebGPU）
-
-本项目**刻意保留 `WebGLRenderer`**，未迁移到 `WebGPURenderer`：
-
-- three r186 起官方文档默认 WebGPU + TSL（Three Shading Language）；
-- r186 起 3D Gaussian Splatting 为 WebGPU-only 特性；
-- **自定义 GLSL `ShaderMaterial` 在 `WebGPURenderer` 上不渲染**——迁移意味着整段着色器改写为 TSL，不是换个 flag。
-
-本教具的水面用了自写 GLSL（顶点波纹 + 片元噪声流纹），因此走 WebGL2 路径以保证开箱即用。
-若要迁移，参考 [three.js r180–r183 迁移清单](https://github.com/zebbern/claude-code-guide/blob/master/skills/three-best-practices/rules/migration-checklist.md)，
-重点是：`ShaderMaterial` → `nodeMaterial`，uniform → `uniform()` 节点。
-
----
-
-## 七、部署
-
-线上静态站挂在 `hancic-nginx` 镜像的 `static/tg/` 下（与 `swim.hancic.site` 同一套机制）：
+## 新增一件器物
 
 ```bash
-npm run deploy:static     # 把 index.html/styles.css/src/vendor/assets 同步到 ../hancic-nginx/static/tg
-cd ../hancic-nginx && git add -A && git commit -m 'feat(tg): ...' && git tag vX.Y.Z && git push origin main vX.Y.Z
+cp -r template src/artifacts/<id>
 ```
 
-- nginx 侧：`templates/site.conf.template` 有 `tg.hancic.site` 的 server 块（纯静态，无 ORIGIN 变量）
-- 打 tag → hancic-nginx CI 构建镜像 → app-deploy 部署到 bj / usa
-- DNS：`tg.hancic.site` A 记录指向 `49.232.168.161`
-- 本地核对：`curl -s https://tg.hancic.site/ | head`
+改三处（`index.js` / `data.js` + `sim.js` / `build.js`），在 `src/artifacts/index.js` 和
+`src/catalog.js` 各登记一行，`?a=<id>` 就能访问。
 
-## 八、授权与署名
-
-- **插图**：《天工开物》水碓图，明崇祯十年涂绍煃刊本。数字化自
-  [书格 shuge.org](https://www.shuge.org/ebook/tian-gong-kai-wu/)（藏本：法国国家图书馆），授权 **CC BY 4.0**。
-  本项目已在界面「插图」页署名。
-- **文字**：公有领域。
-- **代码**：MIT。
-- **引用文献**：见界面「史料」页或 `src/data.js` 的 `SOURCES`。
+**完整契约、数据 schema、五条规矩、测试清单** → [docs/新增器物指南.md](docs/新增器物指南.md)
 
 ---
 
-## 九、已知局限（诚实清单）
+## 测试
+
+```bash
+npm test                   # 全部仿真自检（纯 Node，无浏览器）
+node test/render.test.mjs  # 无头 Chromium 渲染冒烟测试 + 自动截图
+```
+
+- 每件器物一份自检：量纲、单调性、**非单调性**（驼峰 / 窗口）、守恒、边界工况、数据契约。
+- 渲染测试：载入无报错、场景有内容、参数联动生效、剖切生效、热点可拾取、逐件器物页无运行时错误。
+- 截图落在 `test/shots/`（不入库）。
+
+> 渲染测试需要本机 Chromium。`tools/chrome.mjs` 会自动找 playwright 缓存里的浏览器、
+> 系统装的 Chrome / Chromium / Edge；也可以用 `CHROME=/path/to/chrome` 指定。
+
+---
+
+## 部署
+
+纯静态站点，`index.html` + `viewer.html` + `src/` + `vendor/` + `assets/` 一起丢到任意静态托管即可
+（GitHub Pages、Netlify、Vercel、对象存储、Nginx……都行）。
+
+```bash
+# 例：同步到本机 Nginx 静态目录
+npm run deploy:static /var/www/tiangong-3d
+```
+
+没有构建步骤，没有后端，没有数据库。
+
+> 仓库里的 `scripts/deploy-static.sh` 默认同步到 `./dist`，你可以传任意目标目录或改脚本。
+
+---
+
+## 授权与署名
+
+| 部分 | 授权 |
+|---|---|
+| **代码** | [MIT](LICENSE) |
+| **《天工开物》文字** | 公有领域（明崇祯十年刊本） |
+| **《天工开物》木刻插图** | 数字化自 [书格 shuge.org](https://www.shuge.org/ebook/tian-gong-kai-wu/)（藏本：法国国家图书馆），**CC BY 4.0** |
+| **引用的现代研究** | 仅作引用，各器物页「史料」页列出完整出处 |
+
+CC BY 4.0 要求署名，因此每个器物页的「插图」页都写了来源与授权，并注明了公有领域声明。
+
+---
+
+## 已知局限（诚实清单）
 
 1. **复原值不是史料。** 轮径、轴高、杵重等均为 E 级复原，界面已逐项标注，但引用时不可当史料。
 2. **单块拨板接合角 22.5°** 是由「四组各落后 22.5°」反推的合理设定，未经实物验证。
 3. **流量与闸板开度按线性处理**，未建闸孔出流的完整水力学关系。
 4. **剖切不封盖**，切口面是空心的（未做 capping），部分视角会看到筒状空心断面。
 5. **未做动态水花与真实流体**，水花为粒子近似。
-6. 桩、臼的木石材质为程序化生成，不对应具体出土实物。
+6. **桩、臼的木石材质为程序化生成**，不对应具体出土实物。
+7. **教学模型不是考古复原。** 它追求的是「数字与画面自洽 + 出处可查」，不是「与某台真实古机器逐毫米一致」。
 
 ---
 
-## 十、下一件怎么开
+## 路线图
 
-1. `cp -r template src/artifacts/<id>`，按 `template/README.md` 的契约填 `data.js`；
-2. 改 `sim.js`（物理公式 + 自检断言）与 `build.js`（几何）；
-3. 在 `src/artifacts/index.js` 登记一行；
-4. 界面与样式完全不用动（外壳读 `data` 的字段）。
+见 [ROADMAP.md](ROADMAP.md)。44 件已上线，原候选池已清空。
 
-建议的下一件：**筒车**（与《天工开物》原文互为注脚，共用水轮与闸板模型，成本最低）。
-详见 [ROADMAP.md](ROADMAP.md)。
+**明确不做的**：全 18 卷 130 项技能全部数字化（多人年工作量）；VR / MR 版本（硬件门槛）；
+AI 生成文物插图（一旦被质疑造假，口碑归零）。
+
+---
+
+## 参与贡献
+
+欢迎。完整指南见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+最省事的贡献方式：**挑一件你熟悉的器物，照 [docs/新增器物指南.md](docs/新增器物指南.md) 加进来**。
+每件器物大概需要：
+
+- 原文引证（逐字，注明卷次与版本）；
+- 物理模型（纯逻辑，`sim.js` 可在 Node 里直接跑）；
+- 自检断言（量纲 / 单调性 / 非单调性 / 守恒）；
+- 思考题（答案必须能用模型当场验证）。
+
+**史实错误比代码 bug 更要紧**——如果你发现某件器物的原文、比例或结论有问题，
+请开 [Issue](https://github.com/hancic128/tiangong-3d/issues/new)，哪怕只有一句「这里不对」。
+
+---
+
+## 引用
+
+如果你在论文、课件或文章里用到这个项目，请这样写：
+
+```bibtex
+@misc{tiangong3d,
+  title  = {天工开物 · 3D 工坊：宋应星工艺的浏览器内 3D 交互教具},
+  author = {{hancic128}},
+  year   = {2026},
+  url    = {https://github.com/hancic128/tiangong-3d},
+  note   = {MIT License；插图源自书格（CC BY 4.0）}
+}
+```
+
+---
+
+## 中文文档
+
+- [新增器物指南](docs/新增器物指南.md)
+- [路线图](ROADMAP.md)
+- [学案与录屏脚本](docs/)（每件器物一份学案、一份 90 秒录屏脚本）
+- [推广文与发布清单](docs/推广/)
+
+<p align="center">
+  <sub>本项目与宋应星、涂绍煃无关；是对《天工开物》的一次技术性致敬。文字属公有领域，插图依 CC BY 4.0 使用并已署名。</sub>
+</p>

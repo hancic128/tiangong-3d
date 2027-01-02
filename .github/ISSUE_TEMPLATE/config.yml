@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 贡献指南（怎么加一件器物）
+    url: https://github.com/hancic128/tiangong-3d/blob/main/CONTRIBUTING.md
+    about: 新增器物、修改界面、跑测试的完整说明。
+  - name: 器物契约与数据 schema
+    url: https://github.com/hancic128/tiangong-3d/blob/main/docs/%E6%96%B0%E5%A2%9E%E5%99%A8%E7%89%A9%E6%8C%87%E5%8D%97.md
+    about: data.js / sim.js / build.js 的字段契约与五条规矩。
+  - name: 路线图与候选器物
+    url: https://github.com/hancic128/tiangong-3d/blob/main/ROADMAP.md
+    about: 看看哪件还没做，也许正是你想做的那件。

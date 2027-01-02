@@ -1,0 +1,44 @@
+name: 新增器物或功能建议
+description: 提议加一件器物，或提议新的交互 / 功能
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: artifact
+    attributes:
+      label: 器物
+      description: 拟新增的器物名
+      placeholder: 例：造纸的抄纸帘 / 稻麦脱粒的脱粒机 / 榨油的木榨 …
+    validations:
+      required: true
+
+  - type: input
+    id: chapter
+    attributes:
+      label: 卷次
+      description: 属于《天工开物》哪一卷哪一篇
+      placeholder: 例：杀青第十三 · 造竹纸
+    validations:
+      required: true
+
+  - type: textarea
+    id: origin
+    attributes:
+      label: 原文依据
+      description: 《天工开物》里关于它的原文（逐字最好）
+    validations:
+      required: true
+
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: 核心机制
+      description: 你觉得这个器物最值得做成交互的那一点是什么？有没有「不是越多越好」的窗口或驼峰？
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他
+      description: 可选：愿意自己做请说明，可直接开 PR

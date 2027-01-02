@@ -1,0 +1,57 @@
+name: 史实或内容勘误
+description: 指出原文引证、比例、结论或讲解中的错误
+title: "[勘误] "
+labels: ["勘误"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢指出！**史实错误比代码 bug 更要紧**，请尽量说清「哪一件、哪里、依据是什么」。
+
+  - type: input
+    id: artifact
+    attributes:
+      label: 器物
+      placeholder: 例：水碓 / 筒车 / 矾 / 石碾 …
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: 位置
+      description: 哪条原文、哪个部件、哪道题、哪个读数
+      placeholder: 例：原文第 3 段「昼夜不息，百亩无忧」的换算 / 「部件 → 拨板」的依据
+    validations:
+      required: true
+
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 现在的说法是什么
+      description: 引用原文或描述现状
+    validations:
+      required: true
+
+  - type: textarea
+    id: right
+    attributes:
+      label: 应该是什么
+      description: 你的判断
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: 依据
+      description: 哪本书、哪一版、哪条方志、哪件实物；能给链接或页码最好
+      placeholder: 例：《中国科学技术史·机械卷》第 5 节 / 《龙胜县志》卷 X
+    validations:
+      required: true
+
+  - type: textarea
+    id: check
+    attributes:
+      label: 自检说明
+      description: 可选：这件事属于哪一级证据（A/B/C/D/E）？模型里该改哪个常量或公式？

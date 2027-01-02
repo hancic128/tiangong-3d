@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
-# 把站点同步进 hancic-nginx 镜像的静态目录（发布流水线第一步）。
+# 把站点同步到任意静态目录（发布用）。
 #
 # 用法: scripts/deploy-static.sh [目标目录]
-#   默认目标: ../hancic-nginx/static/tg
-# 之后: cd ../hancic-nginx && git add -A && git commit && git tag vX.Y.Z && git push origin main vX.Y.Z
-#       （tag 触发 CI 构建镜像 → app-deploy 部署到 bj/usa）
+#   默认目标: ./dist
+#
+# 之后把 dist/ 交给你的静态托管即可：
+#   - GitHub Pages: 推到 gh-pages 分支或用 Actions 部署
+#   - Netlify / Vercel: 指向 dist/ 作为 publish directory
+#   - Nginx / 对象存储: rsync 过去
+#
+# 站点是纯静态的：没有构建步骤、没有后端、没有数据库。
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DEST="${1:-../hancic-nginx/static/tg}"
+DEST="${1:-./dist}"
 
 rm -rf "$DEST"
 mkdir -p "$DEST"

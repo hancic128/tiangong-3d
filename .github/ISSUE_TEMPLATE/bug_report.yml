@@ -1,0 +1,48 @@
+name: 界面或代码问题
+description: 页面显示、交互、仿真或渲染出错了
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请附上**浏览器与设备**，这类问题八成跟渲染环境有关。
+
+  - type: input
+    id: artifact
+    attributes:
+      label: 器物
+      placeholder: 例：水碓 / 筒车 / 矾 …（目录页也报错就填「目录页」）
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 看到了什么？预期是什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 一步步怎么操作能复现
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 浏览器 + 版本 + 操作系统 + 是否触屏
+      placeholder: Chrome 131 / macOS 15 / 桌面
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他
+      description: 可选：截图、录屏、控制台报错
