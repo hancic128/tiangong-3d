@@ -1,0 +1,49 @@
+name: Deploy
+
+# 仅打 tag 时部署到 gz 静态站点目录（tg-site）。
+# 日常 push 只跑 CI（ci.yml），不打 tag 不部署。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-tg
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 测试并部署
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: 生成静态产物
+        run: npm run deploy:static -- dist
+      - name: 部署到 gz
+        env:
+          GZ_KEY: ${{ secrets.GZ_SSH_KEY }}
+          GZ_HOST: 106.52.109.187
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$GZ_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          if ! ssh-keygen -y -f ~/.ssh/id_rsa > /dev/null 2>&1; then
+            echo "::error::GZ_SSH_KEY 不是可用的私钥"
+            exit 1
+          fi
+          printf 'Host *\n  IdentityFile ~/.ssh/id_rsa\n  IdentitiesOnly yes\n' > ~/.ssh/config
+          chmod 600 ~/.ssh/config
+          ssh-keyscan -H "$GZ_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          timeout 600 rsync -az --delete -e "ssh -o BatchMode=yes -o ConnectTimeout=20" dist/ root@"$GZ_HOST":/root/apps/tg-site/html/
+          ssh -o BatchMode=yes -o ConnectTimeout=20 root@"$GZ_HOST" 'curl -s --max-time 5 -H "Host: tg.hancic.site" http://127.0.0.1/ -o /dev/null -w "tg health=%{http_code}\n"'

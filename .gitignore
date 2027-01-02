@@ -5,3 +5,6 @@ test/shots/
 
 # make-preview 的中间截图（最终产物是同名 .jpg）
 assets/previews/*.png
+
+# 部署产物
+/dist/
