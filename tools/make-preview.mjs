@@ -13,6 +13,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findChrome, HEADLESS_ARGS } from './chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const id = process.argv[2];
@@ -21,15 +22,10 @@ if (!id) { console.error('用法: node tools/make-preview.mjs <artifact-id>'); p
 const W = Number(process.argv[3] || 1600);
 const H = Number(process.argv[4] || 900);
 const PORT = 8400 + Math.floor(Math.random() * 300);
-const CHROME = process.env.CHROME || findChrome();
-
-function findChrome() {
-  const candidates = [
-    '/root/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome',
-    '/root/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome',
-    '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome',
-  ];
-  return candidates.find((c) => fs.existsSync(c)) || undefined;
+const CHROME = findChrome();
+if (!CHROME) {
+  console.error('找不到 Chromium。请安装 Chrome，或用 CHROME=/path/to/chrome 指定。');
+  process.exit(1);
 }
 
 const srv = spawn(process.execPath, [path.join(ROOT, 'tools/serve.mjs'), String(PORT)], { stdio: 'ignore' });
@@ -39,8 +35,7 @@ let browser;
 try {
   browser = await chromium.launch({
     executablePath: CHROME,
-    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader',
-      '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'],
+    args: HEADLESS_ARGS,
   });
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   const errors = [];
