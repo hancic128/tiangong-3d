@@ -107,15 +107,23 @@
 <footer id="bottom">
   <div class="grp">
     <button class="chip solid" id="btnPlay">暂停</button>
-    <select id="speed" title="播放速度">
-      <option value="1">1×</option>
-      <option value="0.5">0.5×</option>
-      <option value="0.25" selected>0.25×</option>
-      <option value="0.1">0.1×</option>
-    </select>
+    <div class="dropdown" id="speedDD" title="播放速度">
+      <button type="button" class="ddBtn" data-dd-btn aria-haspopup="listbox" aria-expanded="false" aria-label="播放速度">
+        <span class="ddLabel">0.25×</span>
+        <svg class="ddCaret" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+          <path d="M1 1.6 L6 6.4 L11 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <ul class="ddMenu" data-dd-menu role="listbox" aria-label="播放速度" hidden>
+        <li role="option" data-value="1" aria-selected="false">1×</li>
+        <li role="option" data-value="0.5" aria-selected="false">0.5×</li>
+        <li role="option" data-value="0.25" aria-selected="true">0.25×</li>
+        <li role="option" data-value="0.1" aria-selected="false">0.1×</li>
+      </ul>
+    </div>
   </div>
   <div class="grp">
-    <label class="clip"><input type="checkbox" id="clipOn" /> 剖切</label>
+    <label class="clip"><input type="checkbox" id="clipOn" /><span class="track" aria-hidden="true"></span> 剖切</label>
     <input type="range" id="clipPos" min="-2.6" max="0.9" step="0.01" value="0.02" title="剖切位置" />
   </div>
   <div class="grp hint">拖拽旋转 · 滚轮缩放 · 点击机器上的金色标记看部件</div>

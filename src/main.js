@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { findArtifact, DEFAULT_ARTIFACT } from './artifacts/index.js';
 import { initUI } from './ui.js';
+import { initDropdown, initSwitch, syncRangeFill } from './widgets.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -215,6 +216,7 @@ function snapView(name) {
 
 const clipOn = $('#clipOn');
 const clipPos = $('#clipPos');
+initSwitch(clipOn);
 if (ART.clip) {
   clipPos.min = ART.clip.min;
   clipPos.max = ART.clip.max;
@@ -233,9 +235,15 @@ btnPlay.addEventListener('click', () => {
   sim.paused = !sim.paused;
   btnPlay.textContent = sim.paused ? '播放' : '暂停';
 });
-const speedSel = $('#speed');
-speedSel.addEventListener('change', () => { sim.timeScale = parseFloat(speedSel.value); });
-sim.timeScale = parseFloat(speedSel.value);
+// 倍速：自定义下拉，不用原生 <select>
+const speedDD = initDropdown($('#speedDD'), {
+  value: '0.25',
+  onChange: (v) => { sim.timeScale = parseFloat(v); },
+});
+sim.timeScale = parseFloat(speedDD.value);
+
+// 滑块进度填充（--p 驱动主题色轨道）
+syncRangeFill(document);
 
 /* ---------------- 面板开关 ---------------- */
 

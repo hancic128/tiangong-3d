@@ -30,13 +30,17 @@ export function initUI({ sim, hooks, data }) {
 
     if (def.toggle) {
       const lab = document.createElement('label');
-      lab.className = 'sw';
+      lab.className = 'sw switch';
       const cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = !!sim.p[def.id];
+      const track = document.createElement('span');
+      track.className = 'track';
+      track.setAttribute('aria-hidden', 'true');
       const txt = document.createElement('span');
+      txt.className = 'swText';
       txt.textContent = def.onLabel || def.name;
-      lab.appendChild(cb); lab.appendChild(txt);
+      lab.appendChild(cb); lab.appendChild(track); lab.appendChild(txt);
       wrap.appendChild(lab);
       cb.addEventListener('change', () => {
         sim.set(def.id, cb.checked ? 1 : 0);

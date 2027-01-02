@@ -159,7 +159,30 @@ footer {
   max-width: 1400px; margin: 0 auto;
 }
 footer p { margin: 0 0 4px; }
-footer .dim { color: rgba(216, 204, 180, .42); }
+footer .dim { color: rgba(216, 204, 180, .52); }
+
+/* 页脚里的链接：不能吃浏览器的默认蓝字（在深色底上几乎看不见） */
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(211, 169, 92, .42);
+  padding-bottom: 1px;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+footer a:hover {
+  color: #eccd8a;
+  border-bottom-color: var(--gold);
+  background: rgba(211, 169, 92, .10);
+}
+footer a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* 页脚链接前面的说明文字保持与链接不同的层级 */
+footer .dim a { color: #e0bd76; }
+footer .dim a:hover { color: #f2d9a0; }
 
 /* ---------- 窄屏 ---------- */
 
