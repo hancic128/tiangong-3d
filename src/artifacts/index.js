@@ -42,8 +42,12 @@ import zhuqian from './zhuqian/index.js';
 import haizhou from './haizhou/index.js';
 import guanxiang from './guanxiang/index.js';
 import zaotang from './zaotang/index.js';
+import fan from './fan/index.js';
+import honghua from './honghua/index.js';
+import shinian from './shinian/index.js';
+import tong from './tong/index.js';
 
-export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing, zhuanwa, long, che, liantie, yixi, cansang, huoyao, zhu, chiyan, jiegao, zaozhipi, zhen, haizhou, zhuqian, meitan, yin];
+export const ARTIFACTS = [shuidui, tongche, shuipai, longgushuiche, zaozhu, huaji, fengche, yao, jingyan, zhouche, zaotang, guanxiang, yuelv, mo, qunie, fanshi, yezhu, zhisi, chuiduan, haiyan, gaoye, zhangshi, zhuyu, jiabing, zhuanwa, long, che, liantie, yixi, cansang, huoyao, zhu, chiyan, jiegao, zaozhipi, zhen, haizhou, zhuqian, meitan, yin, fan, honghua, shinian, tong];
 export const DEFAULT_ARTIFACT = 'shuidui';
 
 export function findArtifact(id) {
